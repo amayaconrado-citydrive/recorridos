@@ -1,0 +1,52 @@
+{
+  "vistas": ["frente", "atras"],
+  "escenas": {
+    "frente": {
+      "titulo": "Frente",
+      "foto": "frente.svg",
+      "texto": "Vista de 3/4 de frente. Tocá cualquier punto para acercarte.",
+      "puntos": [
+        { "x": 82, "y": 51, "lx": 92, "ly": 28, "va": "capo", "texto": "Abrir el capó" },
+        { "x": 91, "y": 56, "lx": 90, "ly": 88, "va": "optica", "texto": "Ver la óptica" },
+        { "x": 80, "y": 73, "lx": 64, "ly": 93, "va": "llanta", "texto": "Ver la llanta" },
+        { "x": 70, "y": 61, "lx": 58, "ly": 30, "va": "puerta", "texto": "Abrir puerta" },
+        { "x": 49, "y": 61, "lx": 34, "ly": 88, "va": "puerta-trasera", "texto": "Abrir puerta trasera" },
+        { "x": 69, "y": 44, "lx": 68, "ly": 12, "va": "habitaculo", "texto": "Ver habitáculo delantero" },
+        { "x": 50, "y": 44, "lx": 38, "ly": 12, "va": "plazas-traseras", "texto": "Ver plazas traseras" }
+      ]
+    },
+    "atras": {
+      "titulo": "Atrás",
+      "foto": "atras.svg",
+      "texto": "Vista de 3/4 de atrás.",
+      "puntos": [
+        { "x": 88, "y": 54, "lx": 82, "ly": 16, "va": "baul", "texto": "Abrir el baúl" },
+        { "x": 93, "y": 61, "lx": 86, "ly": 88, "va": "cola", "texto": "Ver la cola de cerca" },
+        { "x": 78, "y": 73, "lx": 62, "ly": 93, "va": "llanta", "texto": "Ver la llanta" },
+        { "x": 34, "y": 61, "lx": 22, "ly": 88, "va": "puerta", "texto": "Abrir puerta" },
+        { "x": 56, "y": 61, "lx": 48, "ly": 24, "va": "puerta-trasera", "texto": "Abrir puerta trasera" },
+        { "x": 35, "y": 44, "lx": 20, "ly": 12, "va": "habitaculo", "texto": "Ver habitáculo delantero" },
+        { "x": 57, "y": 44, "lx": 62, "ly": 10, "va": "plazas-traseras", "texto": "Ver plazas traseras" }
+      ]
+    },
+    "capo":            { "titulo": "Capó",                 "foto": "capo.svg",            "texto": "Motor con el capó abierto." },
+    "optica":          { "titulo": "Óptica",               "foto": "optica.svg",          "texto": "Faro delantero y luz de giro." },
+    "llanta":          { "titulo": "Llanta",               "foto": "llanta.svg",          "texto": "Llanta de aleación y medida del neumático." },
+    "puerta":          { "titulo": "Puerta",               "foto": "puerta.svg",          "texto": "Puerta del conductor abierta." },
+    "puerta-trasera":  { "titulo": "Puerta trasera",       "foto": "puerta-trasera.svg",  "texto": "Puerta trasera abierta." },
+    "habitaculo": {
+      "titulo": "Habitáculo delantero",
+      "foto": "habitaculo.svg",
+      "texto": "Plazas delanteras y tablero. Tocá el volante o la pantalla.",
+      "puntos": [
+        { "x": 34, "y": 70, "lx": 18, "ly": 28, "va": "volante", "texto": "Ver el volante" },
+        { "x": 67, "y": 52, "lx": 78, "ly": 20, "va": "pantalla", "texto": "Ver la pantalla" }
+      ]
+    },
+    "plazas-traseras": { "titulo": "Plazas traseras",      "foto": "plazas-traseras.svg", "texto": "Asientos traseros y espacio para las piernas." },
+    "baul":            { "titulo": "Baúl",                 "foto": "baul.svg",            "texto": "Espacio de carga con el baúl abierto." },
+    "cola":            { "titulo": "Cola",                 "foto": "cola.svg",            "texto": "Ópticas traseras y portón." },
+    "volante":         { "titulo": "Volante",              "foto": "volante.svg",         "texto": "Volante con comandos." },
+    "pantalla":        { "titulo": "Pantalla",             "foto": "pantalla.svg",        "texto": "Pantalla multimedia." }
+  }
+}

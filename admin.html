@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Recorridos CityDrive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f1,#0d0e11);--ink:light-dark(#15171c,#eef0f3);--mute:light-dark(#5b606b,#9aa0ab);--card:light-dark(#fff,#17191e);--line:light-dark(#dcdde0,#2a2d34);--soft:light-dark(#f0f0ee,#1e2026);--stage:#14161b;--acc:#e5352b;--ok:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea{width:100%;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.btn{border:0;border-radius:10px;padding:0 18px;min-height:44px;font-weight:600;background:var(--soft);color:var(--ink)}
+.btn.pri{background:var(--acc);color:#fff}
+.btn.danger{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{font-size:14px;color:var(--mute);margin:6px 0 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--stage);color:#fff;padding:18px 0}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(22px,3vw,28px);font-weight:800}
+header h1 span{color:#9aa0ab;font-weight:700}
+header nav{display:flex;gap:8px;flex-wrap:wrap}
+header a,header button{color:#dfe2e7;background:#262931;border:0;border-radius:999px;padding:0 14px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Recorridos <span>· Admin</span></h1>
+    <nav id="topnav" hidden><a href="./" target="_blank" rel="noopener">Ver sitio</a><button id="logout">Salir</button></nav>
+  </div>
+</header>
+
+<style>
+.gate{min-height:70vh;display:grid;place-items:center;padding:30px 16px}
+.gate form{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.gate h2{font-size:28px;font-weight:800}
+.gate .btn{width:100%;margin-top:20px}
+.err{color:var(--acc);font-size:14px;margin:12px 0 0;min-height:1em}
+.gate ol{padding-left:20px;margin:10px 0 0;font-size:14px;color:var(--mute)}
+.gate ol li{margin-bottom:4px}
+.gate a{color:var(--acc)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+</style>
+<main>
+<section class="gate" id="login" hidden>
+  <form id="loginForm" autocomplete="on">
+    <h2>Ingresar</h2>
+    <p class="hint">Panel para cargar marcas, modelos y fotos.</p>
+    <label for="lu">Usuario</label><input id="lu" autocomplete="username" required>
+    <label for="lp">Clave</label><input id="lp" type="password" autocomplete="current-password" required>
+    <button class="btn pri" id="loginBtn">Entrar</button>
+    <p class="err" id="loginErr"></p>
+  </form>
+</section>
+
+<section class="gate" id="setup" hidden>
+  <form id="setupForm" autocomplete="off">
+    <h2>Configuración inicial</h2>
+    <p class="hint">Se hace una sola vez. Elegís tu usuario y clave del panel, y pegás una clave de GitHub para que el panel pueda guardar.</p>
+    <div class="row2">
+      <div><label for="so">Usuario de GitHub</label><input id="so" required></div>
+      <div><label for="sr">Repositorio</label><input id="sr" required></div>
+    </div>
+    <label for="st">Clave de GitHub (token)</label><input id="st" type="password" required placeholder="github_pat_…">
+    <ol>
+      <li>Abrí <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+      <li>Nombre: <b>panel recorridos</b>. Vencimiento: 1 año.</li>
+      <li><i>Repository access</i> → <b>Only select repositories</b> → este repositorio.</li>
+      <li><i>Permissions</i> → <b>Contents</b> → <b>Read and write</b>.</li>
+      <li><b>Generate token</b>, copialo y pegalo acá.</li>
+    </ol>
+    <label for="su">Usuario del panel</label><input id="su" autocomplete="username" required>
+    <div class="row2">
+      <div><label for="sp">Clave del panel</label><input id="sp" type="password" autocomplete="new-password" required minlength="8"></div>
+      <div><label for="sp2">Repetir clave</label><input id="sp2" type="password" autocomplete="new-password" required></div>
+    </div>
+    <p class="hint">Mínimo 8 caracteres. Usá una clave que no uses en otro lado.</p>
+    <button class="btn pri" id="setupBtn">Guardar y entrar</button>
+    <p class="err" id="setupErr"></p>
+  </form>
+</section>
+
+<style>
+.dash{padding:26px 16px 60px}
+.dash .head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.dash h2{font-size:clamp(26px,4vw,34px);font-weight:800}
+.newb{display:flex;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.newb input{flex:1 1 220px}
+.brand{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.brand .bh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand h3{font-size:22px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.mod{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);text-align:left;padding:0}
+.mod img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1c1f25}
+.mod div{padding:10px 12px}
+.mod b{display:block}
+.mod span{font-size:14px;color:var(--mute)}
+.addm{border:2px dashed var(--line);border-radius:12px;background:none;min-height:120px;color:var(--mute);font-weight:600}
+.addm:hover,.mod:hover{border-color:var(--acc)}
+.empty{color:var(--mute)}
+</style>
+<section class="wrap dash" id="dash" hidden>
+  <div class="head">
+    <h2>Marcas y modelos</h2>
+    <button class="btn pri" id="newBrandBtn">+ Nueva marca</button>
+  </div>
+  <form class="newb" id="newBrand" hidden>
+    <input id="nbName" placeholder="Nombre de la marca (ej. Chery)" required>
+    <button class="btn pri">Crear marca</button>
+    <button class="btn" type="button" id="nbCancel">Cancelar</button>
+  </form>
+  <div id="brandList"></div>
+</section>
+
+<style>
+.ed{padding:22px 16px 120px}
+.back{background:none;border:0;color:var(--mute);padding:8px 0;font-size:15px}
+.ed h2{font-size:clamp(26px,4vw,34px);font-weight:800;margin:4px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.card h3{font-size:20px}
+.card .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.meter{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--ok);width:0}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.slot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.slot.drag{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.pic{position:relative;aspect-ratio:16/9;background:var(--soft);border:0;padding:0;display:grid;place-items:center;color:var(--mute);font-size:14px;font-weight:600;width:100%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic.none{border-bottom:2px dashed var(--line)}
+.num{position:absolute;left:8px;top:8px;background:#000b;color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:3px 8px;z-index:1}
+.slot .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.slot b{font-size:15px}
+.slot .hint{margin:0;font-size:13px}
+.slot input{padding:8px 10px;font-size:16px}
+.slot .acts{display:flex;gap:6px;margin-top:auto}
+.slot .acts button{flex:1;min-height:36px;padding:0 8px;font-size:13px}
+.warn{color:#c47a00;font-size:13px;margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tabs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;min-height:40px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pstage{position:relative;margin-top:12px;border-radius:12px;overflow:hidden;background:#1c1f25;line-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.pstage img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;pointer-events:none}
+.pstage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pstage line{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #000a)}
+.pd{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fff;background:radial-gradient(#fff 0 4px,#e5352b99 5px);box-shadow:0 1px 6px #0009;cursor:grab;touch-action:none}
+.pl{position:absolute;background:#2b2e35e6;color:#fff;font-size:13px;line-height:1;padding:8px 12px;border-radius:999px;white-space:nowrap;cursor:grab;touch-action:none;box-shadow:0 2px 8px #0006}
+.pd:active,.pl:active{cursor:grabbing}
+.pempty{padding:40px 16px;text-align:center;color:var(--mute);line-height:1.5}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 0;z-index:5}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bar p{margin:0;font-size:14px;color:var(--mute);flex:1 1 220px}
+.bar .r{display:flex;gap:8px;flex-wrap:wrap}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:12px;border-radius:10px;background:var(--soft)}
+</style>
+<section class="wrap ed" id="editor" hidden>
+  <button class="back" id="edBack">‹ Marcas y modelos</button>
+  <h2 id="edTitle"></h2>
+  <p class="hint" id="edSub"></p>
+
+  <div class="card">
+    <h3>Datos del modelo</h3>
+    <div class="row2">
+      <div><label for="mName">Modelo</label><input id="mName" placeholder="Ej. Tiggo 4"></div>
+      <div><label for="mVer">Versión (opcional)</label><input id="mVer" placeholder="Ej. Pro 1.5T"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="top">
+      <div><h3>Fotos</h3><p class="hint" id="pCount"></p></div>
+      <div>
+        <button class="btn" id="bulkBtn">Subir varias en orden</button>
+        <input type="file" id="bulk" accept="image/*" multiple hidden>
+      </div>
+    </div>
+    <p class="hint">Siempre en horizontal y en este orden. Si subís varias juntas, se ordenan por nombre de archivo (como salen de la cámara) y van a los casilleros 1, 2, 3…</p>
+    <div class="meter"><i id="meter"></i></div>
+    <div class="slots" id="slots"></div>
+    <input type="file" id="one" accept="image/*" hidden>
+  </div>
+
+  <div class="card">
+    <h3>Puntos</h3>
+    <p class="hint">Arrastrá cada punto hasta la parte del auto, y la etiqueta a un lugar donde se lea bien. Los puntos de las fotos que no cargaste no se muestran.</p>
+    <div class="tabs" id="ptabs"></div>
+    <div id="pwrap"></div>
+    <button class="btn" id="pReset" style="margin-top:12px">Volver a las posiciones de fábrica</button>
+  </div>
+
+  <div class="card" id="dangerCard">
+    <h3>Eliminar modelo</h3>
+    <p class="hint">Borra el modelo y todas sus fotos del sitio.</p>
+    <button class="btn danger" id="delBtn" style="margin-top:12px">Eliminar modelo</button>
+    <div class="confirm" id="delConfirm" hidden><span>¿Seguro? No se puede deshacer.</span><button class="btn pri" id="delYes">Sí, eliminar</button><button class="btn" id="delNo">Cancelar</button></div>
+  </div>
+</section>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap">
+    <p id="status">Los cambios se publican en el sitio 1 o 2 minutos después de guardar.</p>
+    <div class="r"><button class="btn pri" id="saveBtn">Guardar y publicar</button></div>
+  </div>
+</div>
+
+<script>
+{
+/* ================= Plantilla: mismo recorrido para todos los autos ================= */
+const SLOTS=[
+ {id:'frente',t:'Frente',h:'3/4 de frente, desde la esquina delantera izquierda',x:'Vista de 3/4 de frente. Tocá cualquier punto para acercarte.'},
+ {id:'atras',t:'Atrás',h:'3/4 de atrás, desde la esquina trasera derecha',x:'Vista de 3/4 de atrás.'},
+ {id:'capo',t:'Capó',h:'Capó abierto, motor de frente',x:'Motor con el capó abierto.'},
+ {id:'optica',t:'Óptica',h:'Faro delantero de cerca',x:'Faro delantero.'},
+ {id:'llanta',t:'Llanta',h:'Llanta delantera, de frente',x:'Llanta y medida del neumático.'},
+ {id:'puerta',t:'Puerta',h:'Puerta del conductor abierta',x:'Puerta del conductor abierta.'},
+ {id:'puerta-trasera',t:'Puerta trasera',h:'Puerta trasera abierta',x:'Puerta trasera abierta.'},
+ {id:'habitaculo',t:'Habitáculo delantero',h:'Tablero desde el asiento de atrás, por el medio',x:'Plazas delanteras y tablero. Tocá el volante o la pantalla.'},
+ {id:'plazas-traseras',t:'Plazas traseras',h:'Asientos traseros desde la puerta',x:'Asientos traseros y espacio para las piernas.'},
+ {id:'baul',t:'Baúl',h:'Baúl abierto',x:'Espacio de carga con el baúl abierto.'},
+ {id:'cola',t:'Cola',h:'Ópticas traseras de cerca',x:'Ópticas traseras.'},
+ {id:'volante',t:'Volante',h:'Volante de frente',x:'Volante con comandos.'},
+ {id:'pantalla',t:'Pantalla',h:'Pantalla multimedia encendida',x:'Pantalla multimedia.'}
+];
+const VISTAS=['frente','atras'];
+const PUNTOS={
+ frente:[
+  {va:'capo',texto:'Abrir el capó',x:21,y:41,lx:16,ly:16},
+  {va:'optica',texto:'Ver la óptica',x:33,y:59,lx:24,ly:82},
+  {va:'llanta',texto:'Ver la llanta',x:48,y:68,lx:44,ly:92},
+  {va:'puerta',texto:'Abrir puerta',x:72,y:52,lx:68,ly:82},
+  {va:'puerta-trasera',texto:'Abrir puerta trasera',x:87,y:52,lx:90,ly:92},
+  {va:'habitaculo',texto:'Ver habitáculo delantero',x:69,y:35,lx:56,ly:10},
+  {va:'plazas-traseras',texto:'Ver plazas traseras',x:85,y:36,lx:90,ly:22}],
+ atras:[
+  {va:'baul',texto:'Abrir el baúl',x:87,y:39,lx:90,ly:14},
+  {va:'cola',texto:'Ver la cola de cerca',x:75,y:50,lx:80,ly:82},
+  {va:'llanta',texto:'Ver la llanta',x:53,y:65,lx:54,ly:92},
+  {va:'puerta',texto:'Abrir puerta',x:29,y:48,lx:18,ly:82},
+  {va:'puerta-trasera',texto:'Abrir puerta trasera',x:43,y:45,lx:36,ly:16}],
+ habitaculo:[
+  {va:'volante',texto:'Ver el volante',x:34,y:70,lx:18,ly:28},
+  {va:'pantalla',texto:'Ver la pantalla',x:62,y:50,lx:78,ly:20}]
+};
+const PVIEWS=Object.keys(PUNTOS);
+const title=id=>SLOTS.find(s=>s.id===id).t;
+
+/* ================= Utilidades ================= */
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,'y').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0));
+const clamp=v=>Math.round(Math.max(0,Math.min(100,v))*10)/10;
+const shift=lx=>lx>75?'-88%':lx<25?'-12%':'-50%';
+const stamp=Date.now();
+const show=id=>{['login','setup','dash','editor'].forEach(s=>$(s).hidden=s!==id);$('topnav').hidden=!(id==='dash'||id==='editor');$('bar').hidden=id!=='editor';scrollTo({top:0})};
+function setStatus(t,kind){const p=$('status');p.textContent=t;p.style.color=kind==='err'?'var(--acc)':kind==='ok'?'var(--ok)':''}
+
+/* ================= Cifrado de la clave de GitHub ================= */
+async function keyFor(user,pass,salt){
+  const base=await crypto.subtle.importKey('raw',enc.encode(user.trim().toLowerCase()+'\n'+pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function lock(token,user,pass){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFor(user,pass,salt),enc.encode(token)));
+  return {salt:b64(salt),iv:b64(iv),data:b64(data)};
+}
+async function unlock(cfg,user,pass){
+  const k=await keyFor(user,pass,unb64(cfg.salt));
+  return dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(cfg.iv)},k,unb64(cfg.data)));
+}
+
+/* ================= GitHub ================= */
+const S={token:'',owner:'',repo:'',branch:'main'};
+async function gh(method,path,body){
+  const r=await fetch('https://api.github.com/repos/'+S.owner+'/'+S.repo+path,{method,cache:'no-store',headers:{Authorization:'Bearer '+S.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+  if(r.status===404)return null;
+  if(r.status===401)throw new Error('GitHub rechazó la clave (token). Puede estar vencida: volvé a configurar el panel.');
+  if(!r.ok)throw new Error('GitHub respondió '+r.status+': '+(await r.text()).slice(0,160));
+  return r.status===204?{}:r.json();
+}
+const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
+async function readText(p){const j=await gh('GET','/contents/'+encPath(p)+'?ref='+S.branch);return j&&!Array.isArray(j)?dec.decode(unb64(j.content)):null}
+async function listDir(p){const j=await gh('GET','/contents/'+encPath(p)+'?ref='+S.branch);return Array.isArray(j)?j.filter(f=>f.type==='file').map(f=>f.path):[]}
+async function blobB64(blob){return b64(new Uint8Array(await blob.arrayBuffer()))}
+/* Un solo "commit" con todos los cambios: el sitio se actualiza una sola vez */
+async function commit(files,message,onStep){
+  const ref=await gh('GET','/git/ref/heads/'+S.branch);
+  if(!ref)throw new Error('No encuentro la rama '+S.branch+' en el repositorio.');
+  const base=ref.object.sha,c=await gh('GET','/git/commits/'+base),tree=[];
+  let n=0;
+  for(const f of files){
+    if(f.del){tree.push({path:f.path,mode:'100644',type:'blob',sha:null});continue}
+    onStep&&onStep(++n,files.filter(x=>!x.del).length);
+    const content=f.blob?await blobB64(f.blob):b64(enc.encode(f.text));
+    const b=await gh('POST','/git/blobs',{content,encoding:'base64'});
+    tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha});
+  }
+  const t=await gh('POST','/git/trees',{base_tree:c.tree.sha,tree});
+  const nc=await gh('POST','/git/commits',{message,tree:t.sha,parents:[base]});
+  await gh('PATCH','/git/refs/heads/'+S.branch,{sha:nc.sha});
+}
+const json=o=>JSON.stringify(o,null,2)+'\n';
+
+/* ================= Ingreso ================= */
+let CFG=null;
+async function start(){
+  try{const s=JSON.parse(sessionStorage.getItem('rc-admin')||'null');if(s&&s.token){Object.assign(S,s);await openDash();return}}catch(_){}
+  let r=null;try{r=await fetch('admin-config.json',{cache:'no-store'})}catch(_){}
+  if(r&&r.ok&&!/configurar/.test(location.search)){CFG=await r.json();show('login');$('lu').focus()}
+  else{
+    const h=location.hostname;
+    if(h.endsWith('.github.io')){$('so').value=h.split('.')[0];$('sr').value=location.pathname.split('/')[1]||h}
+    show('setup');
+  }
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginErr').textContent='';$('loginBtn').disabled=true;$('loginBtn').textContent='Entrando…';
+  try{
+    S.token=await unlock(CFG,$('lu').value,$('lp').value);
+    S.owner=CFG.owner;S.repo=CFG.repo;S.branch=CFG.branch||'main';
+    try{sessionStorage.setItem('rc-admin',JSON.stringify(S))}catch(_){}
+    await openDash();
+  }catch(err){$('loginErr').textContent=err&&err.name==='OperationError'?'Usuario o clave incorrectos.':(err.message||String(err))}
+  $('loginBtn').disabled=false;$('loginBtn').textContent='Entrar';
+});
+$('setupForm').addEventListener('submit',async e=>{
+  e.preventDefault();const er=$('setupErr');er.textContent='';
+  if($('sp').value!==$('sp2').value){er.textContent='Las claves del panel no coinciden.';return}
+  if($('sp').value.length<8){er.textContent='La clave del panel tiene que tener al menos 8 caracteres.';return}
+  $('setupBtn').disabled=true;$('setupBtn').textContent='Probando…';
+  try{
+    Object.assign(S,{token:$('st').value.trim(),owner:$('so').value.trim(),repo:$('sr').value.trim()});
+    const repo=await gh('GET','');
+    if(!repo)throw new Error('No encuentro el repositorio '+S.owner+'/'+S.repo+'. Revisá el usuario, el nombre y que el token tenga acceso a ese repositorio.');
+    S.branch=repo.default_branch||'main';
+    const locked=await lock(S.token,$('su').value,$('sp').value);
+    await commit([{path:'admin-config.json',text:json({owner:S.owner,repo:S.repo,branch:S.branch,...locked})}],'Configurar panel de admin');
+    try{sessionStorage.setItem('rc-admin',JSON.stringify(S))}catch(_){}
+    await openDash();
+  }catch(err){er.textContent=err.message||String(err)}
+  $('setupBtn').disabled=false;$('setupBtn').textContent='Guardar y entrar';
+});
+$('logout').addEventListener('click',()=>{try{sessionStorage.removeItem('rc-admin')}catch(_){}S.token='';location.href=location.pathname});
+
+/* ================= Marcas y modelos ================= */
+let CAT={marcas:[]};
+async function openDash(){
+  const t=await readText('catalogo.json');
+  CAT=t?JSON.parse(t):{marcas:[]};
+  renderDash();show('dash');
+}
+function renderDash(){
+  $('brandList').innerHTML=CAT.marcas.length?CAT.marcas.map(b=>`<div class="brand">
+    <div class="bh"><h3>${esc(b.nombre)}</h3>${b.modelos.length?'':`<button class="btn danger" data-delbrand="${esc(b.id)}">Eliminar marca</button>`}</div>
+    <div class="mods">${b.modelos.map(m=>`<button class="mod" data-edit="${esc(b.id)}|${esc(m.id)}"><img src="${esc(m.carpeta+'/'+(m.portada||'frente.jpg'))}?v=${stamp}" alt="" loading="lazy"><div><b>${esc(m.nombre)}</b><span>${esc(m.version||'Editar')}</span></div></button>`).join('')}
+    <button class="addm" data-new="${esc(b.id)}">+ Agregar modelo</button></div></div>`).join('')
+   :'<p class="empty">Todavía no hay marcas. Empezá con “+ Nueva marca”.</p>';
+}
+$('newBrandBtn').addEventListener('click',()=>{$('newBrand').hidden=false;$('nbName').focus()});
+$('nbCancel').addEventListener('click',()=>{$('newBrand').hidden=true;$('nbName').value=''});
+$('newBrand').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('nbName').value.trim();if(!name)return;
+  const id=slug(name);
+  if(CAT.marcas.some(b=>b.id===id)){alertBox('Esa marca ya existe.');return}
+  CAT.marcas.push({id,nombre:name,modelos:[]});CAT.marcas.sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
+  try{await commit([{path:'catalogo.json',text:json(CAT)}],'Nueva marca: '+name)}catch(err){CAT.marcas=CAT.marcas.filter(b=>b.id!==id);alertBox(err.message);return}
+  $('newBrand').hidden=true;$('nbName').value='';renderDash();
+});
+function alertBox(t){$('brandList').insertAdjacentHTML('afterbegin',`<p class="err">${esc(t)}</p>`)}
+$('brandList').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-delbrand]');
+  if(d){const id=d.dataset.delbrand,old=CAT.marcas;CAT={...CAT,marcas:old.filter(b=>b.id!==id)};
+    try{await commit([{path:'catalogo.json',text:json(CAT)}],'Eliminar marca')}catch(err){CAT.marcas=old;alertBox(err.message)}renderDash();return}
+  const n=e.target.closest('[data-new]');if(n){openEditor(n.dataset.new,null);return}
+  const ed=e.target.closest('[data-edit]');if(ed){const [b,m]=ed.dataset.edit.split('|');openEditor(b,m)}
+});
+
+/* ================= Editor de modelo ================= */
+let M=null,curView='frente';
+async function openEditor(bid,mid){
+  const b=CAT.marcas.find(x=>x.id===bid);
+  M={brand:b,isNew:!mid,id:mid,carpeta:'',existing:new Set(),slots:{},points:{}};
+  SLOTS.forEach(s=>M.slots[s.id]={file:null,blob:null,url:'',texto:'',vertical:false});
+  PVIEWS.forEach(v=>M.points[v]={});
+  $('mName').value='';$('mVer').value='';$('dangerCard').hidden=!mid;$('delConfirm').hidden=true;
+  setStatus('Los cambios se publican en el sitio 1 o 2 minutos después de guardar.');
+  if(mid){
+    const m=b.modelos.find(x=>x.id===mid);M.carpeta=m.carpeta;$('mName').value=m.nombre;$('mVer').value=m.version||'';
+    show('editor');$('edTitle').textContent=b.nombre+' '+m.nombre;$('edSub').textContent='Cargando…';
+    try{
+      const [txt,files]=await Promise.all([readText(m.carpeta+'/recorrido.json'),listDir(m.carpeta)]);
+      files.forEach(f=>M.existing.add(f));
+      const r=txt?JSON.parse(txt):{escenas:{}};
+      for(const [k,sc] of Object.entries(r.escenas||{})){
+        if(!M.slots[k])continue;const sl=M.slots[k];
+        sl.file=sc.foto;sl.url=m.carpeta+'/'+sc.foto+'?v='+stamp;
+        const def=SLOTS.find(s=>s.id===k).x;sl.texto=sc.texto&&sc.texto!==def?sc.texto:'';
+        if(M.points[k])(sc.puntos||[]).forEach(p=>M.points[k][p.va]={x:p.x,y:p.y,lx:p.lx,ly:p.ly});
+      }
+    }catch(err){setStatus(err.message,'err')}
+  }else{show('editor')}
+  edHeader();renderSlots();curView='frente';renderPoints();
+}
+function edHeader(){
+  const n=$('mName').value.trim();
+  $('edTitle').textContent=M.isNew?(n?M.brand.nombre+' '+n:'Nuevo modelo de '+M.brand.nombre):M.brand.nombre+' '+n;
+  $('edSub').textContent=M.isNew?'Completá el nombre, subí las fotos en orden y guardá.':'Carpeta: '+M.carpeta;
+}
+$('mName').addEventListener('input',edHeader);
+$('edBack').addEventListener('click',()=>{renderDash();show('dash')});
+
+function renderSlots(){
+  const have=SLOTS.filter(s=>M.slots[s.id].url).length;
+  $('pCount').textContent=`${have} de ${SLOTS.length} cargadas`;$('meter').style.width=(have/SLOTS.length*100)+'%';
+  $('slots').innerHTML=SLOTS.map((s,i)=>{const sl=M.slots[s.id];return `<div class="slot" data-slot="${s.id}">
+    <button class="pic${sl.url?'':' none'}" data-pick="${s.id}" aria-label="Subir foto ${esc(s.t)}"><span class="num">${i+1}</span>${sl.url?`<img src="${esc(sl.url)}" alt="">`:'+ Subir foto'}</button>
+    <div class="bd"><b>${esc(s.t)}</b><p class="hint">${esc(s.h)}</p>
+    ${sl.vertical?'<p class="warn">Está vertical: en la página se va a recortar.</p>':''}
+    <input data-txt="${s.id}" value="${esc(sl.texto)}" placeholder="${esc(s.x)}" aria-label="Texto de ${esc(s.t)}">
+    ${sl.url?`<div class="acts"><button class="btn" data-pick="${s.id}">Cambiar</button><button class="btn" data-rm="${s.id}">Quitar</button></div>`:''}</div></div>`}).join('');
+}
+let pickFor=null;
+$('slots').addEventListener('click',e=>{
+  const p=e.target.closest('[data-pick]');if(p){pickFor=p.dataset.pick;$('one').value='';$('one').click();return}
+  const r=e.target.closest('[data-rm]');if(r){Object.assign(M.slots[r.dataset.rm],{blob:null,url:'',file:null,vertical:false});renderSlots();renderPoints()}
+});
+$('slots').addEventListener('input',e=>{const t=e.target.closest('[data-txt]');if(t)M.slots[t.dataset.txt].texto=t.value});
+$('one').addEventListener('change',async()=>{const f=$('one').files[0];if(f&&pickFor)await setPhoto(pickFor,f)});
+$('bulkBtn').addEventListener('click',()=>{$('bulk').value='';$('bulk').click()});
+$('bulk').addEventListener('change',async()=>{
+  const fs=[...$('bulk').files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})).slice(0,SLOTS.length);
+  for(let i=0;i<fs.length;i++){setStatus(`Preparando foto ${i+1} de ${fs.length}…`);await setPhoto(SLOTS[i].id,fs[i],true)}
+  renderSlots();renderPoints();setStatus(`Listo: ${fs.length} fotos ubicadas en orden. Revisá que cada una haya caído en su casillero.`);
+});
+['dragover','dragleave','drop'].forEach(ev=>$('slots').addEventListener(ev,async e=>{
+  const s=e.target.closest('[data-slot]');if(!s)return;e.preventDefault();
+  s.classList.toggle('drag',ev==='dragover');
+  if(ev==='drop'&&e.dataTransfer.files[0])await setPhoto(s.dataset.slot,e.dataTransfer.files[0]);
+}));
+async function toJpeg(file){
+  let src;
+  try{src=await createImageBitmap(file)}catch(_){src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('No pude leer la imagen “'+file.name+'”.'));i.src=URL.createObjectURL(file)})}
+  const w0=src.width,h0=src.height,k=Math.min(1,1920/Math.max(w0,h0));
+  const c=document.createElement('canvas');c.width=Math.round(w0*k);c.height=Math.round(h0*k);
+  c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+  return {blob,vertical:h0>w0};
+}
+async function setPhoto(id,file,quiet){
+  try{const {blob,vertical}=await toJpeg(file);Object.assign(M.slots[id],{blob,vertical,url:URL.createObjectURL(blob)})}
+  catch(err){setStatus(err.message,'err');return}
+  if(!quiet){renderSlots();renderPoints()}
+}
+
+/* ---------- Puntos arrastrables ---------- */
+function pts(view){return PUNTOS[view].filter(p=>M.slots[p.va].url).map(p=>({...p,...(M.points[view][p.va]||{})}))}
+function renderPoints(){
+  $('ptabs').innerHTML=PVIEWS.map(v=>`<button data-view="${v}" aria-pressed="${v===curView}">${esc(title(v))}</button>`).join('');
+  const sl=M.slots[curView];
+  if(!sl.url){$('pwrap').innerHTML=`<div class="pstage"><p class="pempty">Subí la foto de <b>${esc(title(curView))}</b> para ubicar sus puntos.</p></div>`;return}
+  const list=pts(curView);
+  $('pwrap').innerHTML=`<div class="pstage" id="pstage"><img src="${esc(sl.url)}" alt="">
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none">${list.map(p=>`<line data-ln="${p.va}" x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly}"/>`).join('')}</svg>
+   ${list.map(p=>`<span class="pd" data-k="${p.va}" data-part="p" style="left:${p.x}%;top:${p.y}%" title="${esc(p.texto)}"></span><span class="pl" data-k="${p.va}" data-part="l" style="left:${p.lx}%;top:${p.ly}%;transform:translate(${shift(p.lx)},-50%)">${esc(p.texto)}</span>`).join('')}
+   ${list.length?'':'<p class="pempty" style="position:absolute;inset:auto 0 0;color:#fff">Todavía no hay fotos de las partes a las que llevan estos puntos.</p>'}</div>`;
+}
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){curView=b.dataset.view;renderPoints()}});
+$('pReset').addEventListener('click',()=>{M.points[curView]={};renderPoints()});
+let drag=null;
+$('pwrap').addEventListener('pointerdown',e=>{
+  const el=e.target.closest('[data-k]');if(!el)return;e.preventDefault();
+  el.setPointerCapture(e.pointerId);drag={el,k:el.dataset.k,part:el.dataset.part,rect:$('pstage').getBoundingClientRect()};
+});
+$('pwrap').addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const x=clamp((e.clientX-drag.rect.left)/drag.rect.width*100),y=clamp((e.clientY-drag.rect.top)/drag.rect.height*100);
+  const base=PUNTOS[curView].find(p=>p.va===drag.k),cur=M.points[curView][drag.k]||{x:base.x,y:base.y,lx:base.lx,ly:base.ly};
+  if(drag.part==='p'){cur.x=x;cur.y=y;drag.el.style.left=x+'%';drag.el.style.top=y+'%'}
+  else{cur.lx=x;cur.ly=y;drag.el.style.left=x+'%';drag.el.style.top=y+'%';drag.el.style.transform=`translate(${shift(x)},-50%)`}
+  M.points[curView][drag.k]=cur;
+  const ln=document.querySelector(`[data-ln="${drag.k}"]`);if(ln){ln.setAttribute('x1',cur.x);ln.setAttribute('y1',cur.y);ln.setAttribute('x2',cur.lx);ln.setAttribute('y2',cur.ly)}
+});
+['pointerup','pointercancel'].forEach(ev=>$('pwrap').addEventListener(ev,()=>{drag=null}));
+
+/* ---------- Guardar ---------- */
+function buildRecorrido(){
+  const escenas={};
+  SLOTS.forEach(s=>{
+    const sl=M.slots[s.id];if(!sl.url)return;
+    const e={titulo:s.t,foto:sl.blob?s.id+'.jpg':sl.file,texto:sl.texto.trim()||s.x};
+    if(PUNTOS[s.id]){const p=pts(s.id).map(p=>({x:p.x,y:p.y,lx:p.lx,ly:p.ly,va:p.va,texto:p.texto}));if(p.length)e.puntos=p}
+    escenas[s.id]=e;
+  });
+  return {vistas:VISTAS.filter(v=>escenas[v]),escenas};
+}
+$('saveBtn').addEventListener('click',async()=>{
+  const name=$('mName').value.trim(),ver=$('mVer').value.trim();
+  if(!name){setStatus('Falta el nombre del modelo.','err');$('mName').focus();return}
+  if(!M.slots.frente.url){setStatus('Falta la foto 1 (Frente): es la portada y la vista principal.','err');return}
+  const b=M.brand;
+  if(M.isNew){
+    let id=slug(name),n=2;while(b.modelos.some(m=>m.id===id))id=slug(name)+'-'+n++;
+    M.id=id;M.carpeta='autos/'+b.id+'/'+id;
+  }
+  const files=[],keep=new Set();
+  SLOTS.forEach(s=>{const sl=M.slots[s.id];if(sl.blob){const p=M.carpeta+'/'+s.id+'.jpg';files.push({path:p,blob:sl.blob});keep.add(p)}else if(sl.url&&sl.file)keep.add(M.carpeta+'/'+sl.file)});
+  keep.add(M.carpeta+'/recorrido.json');
+  const rec=buildRecorrido();
+  files.push({path:M.carpeta+'/recorrido.json',text:json(rec)});
+  M.existing.forEach(p=>{if(!keep.has(p))files.push({path:p,del:true})});
+  const entry={id:M.id,nombre:name,...(ver?{version:ver}:{}),carpeta:M.carpeta,portada:rec.escenas.frente.foto};
+  const old=JSON.stringify(CAT);
+  const i=b.modelos.findIndex(m=>m.id===M.id);if(i<0)b.modelos.push(entry);else b.modelos[i]=entry;
+  files.push({path:'catalogo.json',text:json(CAT)});
+  $('saveBtn').disabled=true;
+  try{
+    await commit(files,`Recorrido: ${b.nombre} ${name}`,(n,t)=>setStatus(`Subiendo ${n} de ${t}…`));
+    M.existing=new Set(files.filter(f=>!f.del).map(f=>f.path).filter(p=>p!=='catalogo.json'));
+    SLOTS.forEach(s=>{const sl=M.slots[s.id];if(sl.blob){sl.file=s.id+'.jpg';sl.blob=null}});
+    M.isNew=false;$('dangerCard').hidden=false;edHeader();
+    setStatus(`Guardado. En 1 o 2 minutos se ve en el sitio (${b.nombre} › ${name}).`,'ok');
+  }catch(err){CAT=JSON.parse(old);M.brand=CAT.marcas.find(x=>x.id===b.id);setStatus(err.message,'err')}
+  $('saveBtn').disabled=false;
+});
+$('delBtn').addEventListener('click',()=>{$('delConfirm').hidden=false});
+$('delNo').addEventListener('click',()=>{$('delConfirm').hidden=true});
+$('delYes').addEventListener('click',async()=>{
+  const b=M.brand,old=JSON.stringify(CAT);
+  b.modelos=b.modelos.filter(m=>m.id!==M.id);
+  const files=[...M.existing].map(path=>({path,del:true}));files.push({path:'catalogo.json',text:json(CAT)});
+  $('delYes').disabled=true;
+  try{await commit(files,'Eliminar modelo: '+b.nombre+' '+$('mName').value);renderDash();show('dash')}
+  catch(err){CAT=JSON.parse(old);setStatus(err.message,'err')}
+  $('delYes').disabled=false;
+});
+
+start();
+}
+</script>
+</body>
+</html>

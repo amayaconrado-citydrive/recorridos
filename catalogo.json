@@ -1,0 +1,17 @@
+{
+  "marcas": [
+    {
+      "id": "ejemplo",
+      "nombre": "Marca de ejemplo",
+      "modelos": [
+        {
+          "id": "sedan",
+          "nombre": "Sedán de muestra",
+          "version": "Fotos de ejemplo",
+          "carpeta": "autos/ejemplo/sedan",
+          "portada": "frente.svg"
+        }
+      ]
+    }
+  ]
+}
