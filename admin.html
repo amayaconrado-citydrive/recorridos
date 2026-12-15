@@ -185,13 +185,13 @@ header a,header button{color:#dfe2e7;background:#262931;border:0;border-radius:9
       <div><h3>Fotos</h3><p class="hint" id="pCount"></p></div>
       <div>
         <button class="btn" id="bulkBtn">Subir varias en orden</button>
-        <input type="file" id="bulk" accept="image/*" multiple hidden>
+        <input type="file" id="bulk" accept="image/*,.heic,.heif" multiple hidden>
       </div>
     </div>
     <p class="hint">Siempre en horizontal y en este orden. Si subís varias juntas, se ordenan por nombre de archivo (como salen de la cámara) y van a los casilleros 1, 2, 3…</p>
     <div class="meter"><i id="meter"></i></div>
     <div class="slots" id="slots"></div>
-    <input type="file" id="one" accept="image/*" hidden>
+    <input type="file" id="one" accept="image/*,.heic,.heif" hidden>
   </div>
 
   <div class="card">
@@ -455,7 +455,21 @@ $('bulk').addEventListener('change',async()=>{
   s.classList.toggle('drag',ev==='dragover');
   if(ev==='drop'&&e.dataTransfer.files[0])await setPhoto(s.dataset.slot,e.dataTransfer.files[0]);
 }));
+/* Fotos HEIC del iPhone: Windows no las abre, se convierten a JPG antes */
+let heicLib=null;
+function loadHeic(){
+  return heicLib||(heicLib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';s.onload=()=>res(window.heic2any);s.onerror=()=>{heicLib=null;rej(new Error('No pude cargar el conversor de fotos HEIC. Revisá la conexión.'))};document.head.appendChild(s)}));
+}
+const isHeic=f=>/\.(heic|heif)$/i.test(f.name)||/heic|heif/i.test(f.type);
 async function toJpeg(file){
+  if(isHeic(file)){
+    try{await createImageBitmap(file)}catch(_){
+      setStatus('Convirtiendo foto del iPhone (HEIC)… puede tardar unos segundos.');
+      const conv=await loadHeic();
+      try{const out=await conv({blob:file,toType:'image/jpeg',quality:.9});file=new File([Array.isArray(out)?out[0]:out],file.name.replace(/\.\w+$/,'.jpg'),{type:'image/jpeg'})}
+      catch(_){throw new Error('No pude convertir “'+file.name+'”. Probá exportarla como JPG.')}
+    }
+  }
   let src;
   try{src=await createImageBitmap(file)}catch(_){src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('No pude leer la imagen “'+file.name+'”.'));i.src=URL.createObjectURL(file)})}
   const w0=src.width,h0=src.height,k=Math.min(1,1920/Math.max(w0,h0));
