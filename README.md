@@ -46,7 +46,8 @@ Para cambiar algo después: entrás, tocás el modelo, cambiás y volvés a guar
 
 En el panel, arriba de todo, está **Logo de CityDrive** → *Subir logo*. Y en cada marca, el botón *Subir logo*.
 - Ideal: **PNG con fondo transparente** o **SVG**. También acepta JPG.
-- Se muestran sobre un recuadro blanco, así que andan bien los logos de color oscuro.
+- El panel recorta solo el margen vacío alrededor del logo, así se ve grande.
+- El de CityDrive va arriba sobre fondo blanco, como portada. Los de las marcas, en un recuadro blanco.
 - Para cambiar uno, tocás *Cambiar logo* y subís el nuevo.
 
 ## Orden de las fotos (siempre el mismo)
