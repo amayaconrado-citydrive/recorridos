@@ -17,8 +17,8 @@
       "puntos": [
         {
           "id": "volante",
-          "x": 50,
-          "y": 40,
+          "x": 64.9,
+          "y": 33.3,
           "lx": 55,
           "ly": 26,
           "va": "habitaculo",
@@ -26,8 +26,8 @@
         },
         {
           "id": "opt-i",
-          "x": 25,
-          "y": 56,
+          "x": 7.8,
+          "y": 47,
           "lx": 20,
           "ly": 70,
           "va": "optica",
@@ -35,8 +35,8 @@
         },
         {
           "id": "opt-d",
-          "x": 75,
-          "y": 56,
+          "x": 94.4,
+          "y": 47.2,
           "lx": 82,
           "ly": 70,
           "va": "optica",
@@ -44,8 +44,8 @@
         },
         {
           "id": "parrilla",
-          "x": 50,
-          "y": 60,
+          "x": 51.5,
+          "y": 47.3,
           "lx": 55,
           "ly": 78,
           "va": "parrilla",
@@ -59,9 +59,27 @@
       "texto": "Frente ¾ izquierdo.",
       "puntos": [
         {
+          "id": "volante",
+          "x": 69,
+          "y": 31.2,
+          "lx": 52,
+          "ly": 36,
+          "va": "habitaculo",
+          "texto": "Al volante"
+        },
+        {
+          "id": "parrilla",
+          "x": 16.2,
+          "y": 41,
+          "lx": 12,
+          "ly": 42,
+          "va": "parrilla",
+          "texto": "Ver el frente"
+        },
+        {
           "id": "optica",
-          "x": 37,
-          "y": 59,
+          "x": 48.2,
+          "y": 42.6,
           "lx": 31,
           "ly": 70,
           "va": "optica",
@@ -69,8 +87,8 @@
         },
         {
           "id": "llanta",
-          "x": 48,
-          "y": 66,
+          "x": 76,
+          "y": 59.9,
           "lx": 42,
           "ly": 78,
           "va": "llanta",
@@ -78,21 +96,12 @@
         },
         {
           "id": "puerta",
-          "x": 68,
-          "y": 55,
+          "x": 88,
+          "y": 38,
           "lx": 73,
           "ly": 66,
           "va": "puerta",
           "texto": "Abrir puerta"
-        },
-        {
-          "id": "volante",
-          "x": 58,
-          "y": 47,
-          "lx": 52,
-          "ly": 36,
-          "va": "habitaculo",
-          "texto": "Al volante"
         }
       ]
     },
@@ -102,9 +111,18 @@
       "texto": "Lateral izquierdo.",
       "puntos": [
         {
+          "id": "plazas",
+          "x": 62.1,
+          "y": 54,
+          "lx": 68,
+          "ly": 36,
+          "va": "plazas-traseras",
+          "texto": "Ver plazas traseras"
+        },
+        {
           "id": "llanta",
-          "x": 25,
-          "y": 66,
+          "x": 3,
+          "y": 62.1,
           "lx": 22,
           "ly": 79,
           "va": "llanta",
@@ -112,8 +130,8 @@
         },
         {
           "id": "puerta",
-          "x": 45,
-          "y": 56,
+          "x": 44,
+          "y": 47.9,
           "lx": 40,
           "ly": 42,
           "va": "puerta",
@@ -121,21 +139,12 @@
         },
         {
           "id": "trasera",
-          "x": 62,
-          "y": 56,
+          "x": 83.1,
+          "y": 47.6,
           "lx": 68,
           "ly": 70,
           "va": "puerta-trasera",
           "texto": "Abrir puerta trasera"
-        },
-        {
-          "id": "plazas",
-          "x": 62,
-          "y": 48,
-          "lx": 68,
-          "ly": 36,
-          "va": "plazas-traseras",
-          "texto": "Ver plazas traseras"
         }
       ]
     },
@@ -146,17 +155,26 @@
       "puntos": [
         {
           "id": "puerta",
-          "x": 27,
-          "y": 56,
+          "x": 30.6,
+          "y": 39.3,
           "lx": 21,
           "ly": 67,
           "va": "puerta",
           "texto": "Abrir puerta"
         },
         {
+          "id": "llanta",
+          "x": 37.6,
+          "y": 59.3,
+          "lx": 33,
+          "ly": 52,
+          "va": "llanta",
+          "texto": "Ver la llanta"
+        },
+        {
           "id": "optica",
-          "x": 60,
-          "y": 57,
+          "x": 61.2,
+          "y": 42,
           "lx": 65,
           "ly": 68,
           "va": "optica-trasera",
@@ -164,8 +182,8 @@
         },
         {
           "id": "baul",
-          "x": 74,
-          "y": 51,
+          "x": 86.8,
+          "y": 42,
           "lx": 79,
           "ly": 40,
           "va": "baul",
@@ -179,9 +197,18 @@
       "texto": "El auto de atrás.",
       "puntos": [
         {
+          "id": "plazas",
+          "x": 33.4,
+          "y": 23.3,
+          "lx": 55,
+          "ly": 36,
+          "va": "plazas-traseras",
+          "texto": "Ver plazas traseras"
+        },
+        {
           "id": "opt-i",
-          "x": 22,
-          "y": 57,
+          "x": 5.7,
+          "y": 33.6,
           "lx": 16,
           "ly": 68,
           "va": "optica-trasera",
@@ -189,8 +216,8 @@
         },
         {
           "id": "opt-d",
-          "x": 78,
-          "y": 57,
+          "x": 92.7,
+          "y": 34.2,
           "lx": 84,
           "ly": 68,
           "va": "optica-trasera",
@@ -198,21 +225,12 @@
         },
         {
           "id": "baul",
-          "x": 51,
-          "y": 62,
+          "x": 50.8,
+          "y": 30.8,
           "lx": 56,
           "ly": 74,
           "va": "baul",
           "texto": "Abrir el baúl"
-        },
-        {
-          "id": "plazas",
-          "x": 50,
-          "y": 47,
-          "lx": 55,
-          "ly": 36,
-          "va": "plazas-traseras",
-          "texto": "Ver plazas traseras"
         }
       ]
     },
@@ -223,8 +241,8 @@
       "puntos": [
         {
           "id": "baul",
-          "x": 19,
-          "y": 52,
+          "x": 15,
+          "y": 30.4,
           "lx": 13,
           "ly": 40,
           "va": "baul",
@@ -232,30 +250,30 @@
         },
         {
           "id": "optica",
-          "x": 35,
-          "y": 56,
+          "x": 49.2,
+          "y": 35.1,
           "lx": 30,
           "ly": 67,
           "va": "optica-trasera",
           "texto": "Ver la óptica"
         },
         {
-          "id": "puerta",
-          "x": 63,
-          "y": 56,
-          "lx": 68,
-          "ly": 67,
-          "va": "puerta",
-          "texto": "Abrir puerta"
-        },
-        {
           "id": "llanta",
-          "x": 51,
-          "y": 67,
+          "x": 73.7,
+          "y": 57,
           "lx": 56,
           "ly": 79,
           "va": "llanta",
           "texto": "Ver la llanta"
+        },
+        {
+          "id": "puerta",
+          "x": 78.6,
+          "y": 35.5,
+          "lx": 68,
+          "ly": 67,
+          "va": "puerta",
+          "texto": "Abrir puerta"
         }
       ]
     },
@@ -265,9 +283,18 @@
       "texto": "Lateral derecho.",
       "puntos": [
         {
+          "id": "plazas",
+          "x": 37.7,
+          "y": 47.9,
+          "lx": 32,
+          "ly": 36,
+          "va": "plazas-traseras",
+          "texto": "Ver plazas traseras"
+        },
+        {
           "id": "llanta",
-          "x": 75,
-          "y": 66,
+          "x": 20.5,
+          "y": 55.7,
           "lx": 78,
           "ly": 79,
           "va": "llanta",
@@ -275,8 +302,8 @@
         },
         {
           "id": "puerta",
-          "x": 55,
-          "y": 56,
+          "x": 53.2,
+          "y": 45.4,
           "lx": 60,
           "ly": 42,
           "va": "puerta",
@@ -284,21 +311,12 @@
         },
         {
           "id": "trasera",
-          "x": 38,
-          "y": 56,
+          "x": 24.5,
+          "y": 44.3,
           "lx": 32,
           "ly": 70,
           "va": "puerta-trasera",
           "texto": "Abrir puerta trasera"
-        },
-        {
-          "id": "plazas",
-          "x": 38,
-          "y": 48,
-          "lx": 32,
-          "ly": 36,
-          "va": "plazas-traseras",
-          "texto": "Ver plazas traseras"
         }
       ]
     },
@@ -308,9 +326,18 @@
       "texto": "Frente ¾ derecho.",
       "puntos": [
         {
+          "id": "volante",
+          "x": 52,
+          "y": 24,
+          "lx": 52,
+          "ly": 24,
+          "va": "habitaculo",
+          "texto": "Al volante"
+        },
+        {
           "id": "puerta",
-          "x": 34,
-          "y": 58,
+          "x": 14.3,
+          "y": 35.2,
           "lx": 27,
           "ly": 69,
           "va": "puerta",
@@ -318,8 +345,8 @@
         },
         {
           "id": "llanta",
-          "x": 48,
-          "y": 71,
+          "x": 33.4,
+          "y": 56.1,
           "lx": 41,
           "ly": 60,
           "va": "llanta",
@@ -327,8 +354,8 @@
         },
         {
           "id": "optica",
-          "x": 58,
-          "y": 64,
+          "x": 53,
+          "y": 43,
           "lx": 65,
           "ly": 75,
           "va": "optica",
@@ -336,8 +363,8 @@
         },
         {
           "id": "parrilla",
-          "x": 76,
-          "y": 68,
+          "x": 89.6,
+          "y": 40.6,
           "lx": 81,
           "ly": 79,
           "va": "parrilla",
@@ -382,8 +409,8 @@
       "puntos": [
         {
           "id": "volante",
-          "x": 34,
-          "y": 62,
+          "x": 34.3,
+          "y": 50.9,
           "lx": 22,
           "ly": 44,
           "va": "volante",
@@ -391,8 +418,8 @@
         },
         {
           "id": "pantalla",
-          "x": 62,
-          "y": 48,
+          "x": 75.3,
+          "y": 41.7,
           "lx": 74,
           "ly": 32,
           "va": "pantalla",
