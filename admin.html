@@ -104,6 +104,14 @@ header a,header button{color:#dfe2e7;background:#262931;border:0;border-radius:9
 .brand{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .brand .bh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .brand h3{font-size:22px}
+.bt{display:flex;align-items:center;gap:12px}
+.lg{flex:none;display:flex;align-items:center;justify-content:center;width:64px;height:64px;background:#fff;border:1px dashed #c9cbd0;border-radius:12px;padding:6px;color:#8a8f99;font-size:11px;text-align:center;line-height:1.2}
+.lg img{width:100%;height:100%;object-fit:contain;display:block}
+.lg.has{border-style:solid;border-color:#e3e4e7}
+.bh .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sitelogo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.sitelogo>div:nth-child(2){flex:1 1 200px}
+.sitelogo .hint{margin:2px 0 0}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
 .mod{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);text-align:left;padding:0}
 .mod img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#1c1f25}
@@ -119,6 +127,9 @@ header a,header button{color:#dfe2e7;background:#262931;border:0;border-radius:9
     <h2>Marcas y modelos</h2>
     <button class="btn pri" id="newBrandBtn">+ Nueva marca</button>
   </div>
+  <div class="sitelogo"><div class="lg" id="siteLogo">Sin logo</div><div><b>Logo de CityDrive</b><p class="hint">Aparece arriba en todas las páginas. Ideal: PNG con fondo transparente o SVG.</p></div><button class="btn" id="siteLogoBtn" data-logo="">Subir logo</button></div>
+  <input type="file" id="logoFile" accept="image/png,image/svg+xml,image/webp,image/jpeg,.svg" hidden>
+  <p class="err" id="logoErr" hidden></p>
   <form class="newb" id="newBrand" hidden>
     <input id="nbName" placeholder="Nombre de la marca (ej. Chery)" required>
     <button class="btn pri">Crear marca</button>
@@ -149,7 +160,8 @@ header a,header button{color:#dfe2e7;background:#262931;border:0;border-radius:9
 .slot .hint{margin:0;font-size:13px}
 .slot input{padding:8px 10px;font-size:16px}
 .slot .acts{display:flex;gap:6px;margin-top:auto}
-.slot .acts button{flex:1;min-height:36px;padding:0 8px;font-size:13px}
+.slot .acts button{flex:1;min-height:36px;padding:0 6px;font-size:13px}
+.slot .acts{flex-wrap:wrap}
 .warn{color:#c47a00;font-size:13px;margin:0}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .tabs button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;min-height:40px;font-weight:600}
@@ -159,8 +171,8 @@ header a,header button{color:#dfe2e7;background:#262931;border:0;border-radius:9
 .pstage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pstage line{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px #000a)}
 .pd{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fff;background:radial-gradient(#fff 0 4px,#e5352b99 5px);box-shadow:0 1px 6px #0009;cursor:grab;touch-action:none}
-.pl{position:absolute;background:#2b2e35e6;color:#fff;font-size:13px;line-height:1;padding:8px 12px;border-radius:999px;white-space:nowrap;cursor:grab;touch-action:none;box-shadow:0 2px 8px #0006}
-.pd:active,.pl:active{cursor:grabbing}
+.pl{position:absolute;background:#2b2e35e6;color:#fff;font-size:13px;line-height:1;padding:8px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #0006}
+.pd{z-index:2}.pd:active{cursor:grabbing}
 .pempty{padding:40px 16px;text-align:center;color:var(--mute);line-height:1.5}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 0;z-index:5}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -197,7 +209,7 @@ header a,header button{color:#dfe2e7;background:#262931;border:0;border-radius:9
 
   <div class="card">
     <h3>Puntos</h3>
-    <p class="hint">Arrastrá cada punto hasta la parte del auto, y la etiqueta a un lugar donde se lea bien. Los puntos de las fotos que no cargaste no se muestran.</p>
+    <p class="hint">Arrastrá cada punto rojo hasta su parte del auto. Las etiquetas se acomodan solas para no pisarse. Los puntos de las fotos que no cargaste no se muestran.</p>
     <div class="tabs" id="ptabs"></div>
     <div id="pwrap"></div>
     <button class="btn" id="pReset" style="margin-top:12px">Volver a las posiciones de fábrica</button>
@@ -211,6 +223,33 @@ header a,header button{color:#dfe2e7;background:#262931;border:0;border-radius:9
   </div>
 </section>
 </main>
+<style>
+.cm{position:fixed;inset:0;background:#000c;z-index:20;display:grid;place-items:center;padding:12px}
+.cbox{background:var(--card);border-radius:16px;padding:16px;width:min(560px,100%);max-height:100%;overflow:auto;display:grid;gap:12px}
+.cbox h3{font-size:20px}
+.cstage{position:relative;margin:0 auto;width:min(100%,calc((100svh - 330px) * .75));aspect-ratio:3/4;background:#111;border-radius:10px;overflow:hidden;touch-action:none;cursor:grab}
+.cstage:active{cursor:grabbing}
+.cstage canvas{width:100%;height:100%;display:block}
+.crow{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.crow input{padding:0;border:0;background:none;accent-color:var(--acc)}
+.crow output{text-align:right;color:var(--mute);font-weight:500}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.cbtns div{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<div class="cm" id="crop" hidden role="dialog" aria-modal="true" aria-labelledby="cropT">
+  <div class="cbox">
+    <h3 id="cropT">Editar foto</h3>
+    <p class="hint" style="margin:0">Arrastrá la foto para encuadrar. Usá las líneas para enderezar el auto.</p>
+    <div class="cstage" id="cStage"><canvas id="cCan"></canvas></div>
+    <label class="crow" style="margin:0">Zoom<input type="range" id="cZoom" min="1" max="3" step="0.01" value="1"><output id="cZoomV">1.0×</output></label>
+    <label class="crow" style="margin:0">Enderezar<input type="range" id="cAng" min="-15" max="15" step="0.25" value="0"><output id="cAngV">0°</output></label>
+    <div class="cbtns">
+      <div><button class="btn" id="cRot" type="button">Girar 90°</button><button class="btn" id="cReset" type="button">Restablecer</button></div>
+      <div><button class="btn" id="cCancel" type="button">Cancelar</button><button class="btn pri" id="cOk" type="button">Usar foto</button></div>
+    </div>
+  </div>
+</div>
+
 
 <div class="bar" id="bar" hidden>
   <div class="wrap">
@@ -246,17 +285,18 @@ const SLOTS=[
 ];
 const GIRO=SLOTS.filter(s=>s.g).map(s=>s.id);
 /* Posiciones de fábrica (en % de una foto vertical 3:4). k = nombre único del punto, va = foto que abre */
-const P=(k,va,texto,x,y,lx,ly)=>({k,va,texto,x,y,lx,ly});
+const P=(k,va,texto,x,y)=>({k,va,texto,x,y,lx:x,ly:y});
+/* Posiciones de fábrica pensadas para fotos del salón: auto centrado, ocupando la parte media de la foto */
 const PUNTOS={
- 'frente':[P('volante','habitaculo','Al volante',50,40,55,26),P('opt-i','optica','Ver la óptica',25,56,20,70),P('opt-d','optica','Ver la óptica',75,56,82,70),P('parrilla','parrilla','Ver el frente',50,60,55,78)],
- 'frente-34-izq':[P('optica','optica','Ver la óptica',37,59,31,70),P('llanta','llanta','Ver la llanta',48,66,42,78),P('puerta','puerta','Abrir puerta',68,55,73,66),P('volante','habitaculo','Al volante',58,47,52,36)],
- 'lateral-izq':[P('llanta','llanta','Ver la llanta',25,66,22,79),P('puerta','puerta','Abrir puerta',45,56,40,42),P('trasera','puerta-trasera','Abrir puerta trasera',62,56,68,70),P('plazas','plazas-traseras','Ver plazas traseras',62,48,68,36)],
- 'cola-34-izq':[P('puerta','puerta','Abrir puerta',27,56,21,67),P('optica','optica-trasera','Ver la óptica',60,57,65,68),P('baul','baul','Abrir el baúl',74,51,79,40)],
- 'cola':[P('opt-i','optica-trasera','Ver la óptica',22,57,16,68),P('opt-d','optica-trasera','Ver la óptica',78,57,84,68),P('baul','baul','Abrir el baúl',51,62,56,74),P('plazas','plazas-traseras','Ver plazas traseras',50,47,55,36)],
- 'cola-34-der':[P('baul','baul','Abrir el baúl',19,52,13,40),P('optica','optica-trasera','Ver la óptica',35,56,30,67),P('puerta','puerta','Abrir puerta',63,56,68,67),P('llanta','llanta','Ver la llanta',51,67,56,79)],
- 'lateral-der':[P('llanta','llanta','Ver la llanta',75,66,78,79),P('puerta','puerta','Abrir puerta',55,56,60,42),P('trasera','puerta-trasera','Abrir puerta trasera',38,56,32,70),P('plazas','plazas-traseras','Ver plazas traseras',38,48,32,36)],
- 'frente-34-der':[P('puerta','puerta','Abrir puerta',34,58,27,69),P('llanta','llanta','Ver la llanta',48,71,41,60),P('optica','optica','Ver la óptica',58,64,65,75),P('parrilla','parrilla','Ver el frente',76,68,81,79)],
- 'habitaculo':[P('volante','volante','Ver el volante',34,62,22,44),P('pantalla','pantalla','Ver la pantalla',62,48,74,32)]
+ 'frente':[P('volante','habitaculo','Al volante',50,24),P('opt-i','optica','Ver la óptica',24,40),P('opt-d','optica','Ver la óptica',76,40),P('parrilla','parrilla','Ver el frente',50,46)],
+ 'frente-34-izq':[P('volante','habitaculo','Al volante',50,24),P('parrilla','parrilla','Ver el frente',12,42),P('optica','optica','Ver la óptica',38,37),P('llanta','llanta','Ver la llanta',62,50),P('puerta','puerta','Abrir puerta',74,38)],
+ 'lateral-izq':[P('plazas','plazas-traseras','Ver plazas traseras',60,28),P('llanta','llanta','Ver la llanta',24,52),P('puerta','puerta','Abrir puerta',42,40),P('trasera','puerta-trasera','Abrir puerta trasera',60,40)],
+ 'cola-34-izq':[P('puerta','puerta','Abrir puerta',25,37),P('llanta','llanta','Ver la llanta',33,52),P('optica','optica-trasera','Ver la óptica',55,33),P('baul','baul','Abrir el baúl',76,32)],
+ 'cola':[P('plazas','plazas-traseras','Ver plazas traseras',50,22),P('opt-i','optica-trasera','Ver la óptica',25,34),P('opt-d','optica-trasera','Ver la óptica',75,34),P('baul','baul','Abrir el baúl',50,38)],
+ 'cola-34-der':[P('baul','baul','Abrir el baúl',25,32),P('optica','optica-trasera','Ver la óptica',47,33),P('llanta','llanta','Ver la llanta',67,54),P('puerta','puerta','Abrir puerta',75,37)],
+ 'lateral-der':[P('plazas','plazas-traseras','Ver plazas traseras',40,28),P('llanta','llanta','Ver la llanta',76,52),P('puerta','puerta','Abrir puerta',58,40),P('trasera','puerta-trasera','Abrir puerta trasera',40,40)],
+ 'frente-34-der':[P('volante','habitaculo','Al volante',52,24),P('puerta','puerta','Abrir puerta',26,37),P('llanta','llanta','Ver la llanta',37,49),P('optica','optica','Ver la óptica',60,36),P('parrilla','parrilla','Ver el frente',90,41)],
+ 'habitaculo':[P('volante','volante','Ver el volante',34,62),P('pantalla','pantalla','Ver la pantalla',62,48)]
 };
 const PVIEWS=Object.keys(PUNTOS);
 const title=id=>SLOTS.find(s=>s.id===id).t;
@@ -369,9 +409,13 @@ async function openDash(){
   CAT=t?JSON.parse(t):{marcas:[]};
   renderDash();show('dash');
 }
+const PREV={};
+const logoSrc=p=>PREV[p]||(p+'?v='+stamp);
+const logoBox=p=>p?`<img src="${esc(logoSrc(p))}" alt="">`:'Sin logo';
 function renderDash(){
+  const sl=$('siteLogo');sl.innerHTML=logoBox(CAT.logo);sl.classList.toggle('has',!!CAT.logo);$('siteLogoBtn').textContent=CAT.logo?'Cambiar logo':'Subir logo';
   $('brandList').innerHTML=CAT.marcas.length?CAT.marcas.map(b=>`<div class="brand">
-    <div class="bh"><h3>${esc(b.nombre)}</h3>${b.modelos.length?'':`<button class="btn danger" data-delbrand="${esc(b.id)}">Eliminar marca</button>`}</div>
+    <div class="bh"><div class="bt"><span class="lg${b.logo?' has':''}">${logoBox(b.logo)}</span><h3>${esc(b.nombre)}</h3></div><div class="acts"><button class="btn" data-logo="${esc(b.id)}">${b.logo?'Cambiar logo':'Subir logo'}</button>${b.modelos.length?'':`<button class="btn danger" data-delbrand="${esc(b.id)}">Eliminar marca</button>`}</div></div>
     <div class="mods">${b.modelos.map(m=>`<button class="mod" data-edit="${esc(b.id)}|${esc(m.id)}"><img src="${esc(m.carpeta+'/'+(m.portada||'frente.jpg'))}?v=${stamp}" alt="" loading="lazy"><div><b>${esc(m.nombre)}</b><span>${esc(m.version||'Editar')}</span></div></button>`).join('')}
     <button class="addm" data-new="${esc(b.id)}">+ Agregar modelo</button></div></div>`).join('')
    :'<p class="empty">Todavía no hay marcas. Empezá con “+ Nueva marca”.</p>';
@@ -388,11 +432,42 @@ $('newBrand').addEventListener('submit',async e=>{
 });
 function alertBox(t){$('brandList').insertAdjacentHTML('afterbegin',`<p class="err">${esc(t)}</p>`)}
 $('brandList').addEventListener('click',async e=>{
+  const lb=e.target.closest('[data-logo]');if(lb){pickLogo(lb.dataset.logo);return}
   const d=e.target.closest('[data-delbrand]');
-  if(d){const id=d.dataset.delbrand,old=CAT.marcas;CAT={...CAT,marcas:old.filter(b=>b.id!==id)};
-    try{await commit([{path:'catalogo.json',text:json(CAT)}],'Eliminar marca')}catch(err){CAT.marcas=old;alertBox(err.message)}renderDash();return}
+  if(d){const id=d.dataset.delbrand,old=CAT.marcas,gone=old.find(b=>b.id===id);CAT={...CAT,marcas:old.filter(b=>b.id!==id)};
+    const fl=[{path:'catalogo.json',text:json(CAT)}];if(gone&&gone.logo&&!PREV[gone.logo])fl.push({path:gone.logo,del:true});
+    try{await commit(fl,'Eliminar marca')}catch(err){CAT.marcas=old;alertBox(err.message)}renderDash();return}
   const n=e.target.closest('[data-new]');if(n){openEditor(n.dataset.new,null);return}
   const ed=e.target.closest('[data-edit]');if(ed){const [b,m]=ed.dataset.edit.split('|');openEditor(b,m)}
+});
+
+/* ---------- Logos ---------- */
+let logoFor=null;
+function pickLogo(id){logoFor=id;$('logoFile').value='';$('logoFile').click()}
+$('siteLogoBtn').addEventListener('click',()=>pickLogo(''));
+async function prepLogo(f){
+  if(/svg/i.test(f.type)||/\.svg$/i.test(f.name))return {blob:f,ext:'svg'};
+  let src;try{src=await createImageBitmap(f)}catch(_){throw new Error('No pude leer “'+f.name+'”. Usá PNG, JPG o SVG.')}
+  const k=Math.min(1,800/Math.max(src.width,src.height)),jpg=/jpe?g/i.test(f.type);
+  if(k===1&&f.size<400000)return {blob:f,ext:jpg?'jpg':(/webp/i.test(f.type)?'webp':'png')};
+  const c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  return {blob:await new Promise(r=>c.toBlob(r,jpg?'image/jpeg':'image/png',.9)),ext:jpg?'jpg':'png'};
+}
+$('logoFile').addEventListener('change',async()=>{
+  const f=$('logoFile').files[0];if(!f||logoFor===null)return;
+  const er=$('logoErr');er.hidden=true;
+  const b=logoFor?CAT.marcas.find(x=>x.id===logoFor):null;
+  const holder=b||CAT,old=holder.logo,snap=JSON.stringify(CAT);
+  try{
+    const {blob,ext}=await prepLogo(f);
+    const path='logos/'+(b?b.id:'citydrive')+'.'+ext;
+    holder.logo=path;
+    const files=[{path,blob},{path:'catalogo.json',text:json(CAT)}];
+    if(old&&old!==path)files.push({path:old,del:true});
+    await commit(files,'Logo: '+(b?b.nombre:'CityDrive'));
+    PREV[path]=URL.createObjectURL(blob);
+  }catch(err){CAT=JSON.parse(snap);er.textContent=err.message;er.hidden=false}
+  renderDash();
 });
 
 /* ================= Editor de modelo ================= */
@@ -437,15 +512,16 @@ function renderSlots(){
     <div class="bd"><b>${esc(s.t)}</b><p class="hint">${esc(s.h)}</p>
     ${sl.horiz?'<p class="warn">Está horizontal: en la página se va a recortar. Sacala vertical.</p>':''}
     <input data-txt="${s.id}" value="${esc(sl.texto)}" placeholder="${esc(s.x)}" aria-label="Texto de ${esc(s.t)}">
-    ${sl.url?`<div class="acts"><button class="btn" data-pick="${s.id}">Cambiar</button><button class="btn" data-rm="${s.id}">Quitar</button></div>`:''}</div></div>`}).join('');
+    ${sl.url?`<div class="acts"><button class="btn" data-crop="${s.id}">Editar</button><button class="btn" data-pick="${s.id}">Cambiar</button><button class="btn" data-rm="${s.id}">Quitar</button></div>`:''}</div></div>`}).join('');
 }
 let pickFor=null;
 $('slots').addEventListener('click',e=>{
+  const ce=e.target.closest('[data-crop]');if(ce){openCrop(ce.dataset.crop);return}
   const p=e.target.closest('[data-pick]');if(p){pickFor=p.dataset.pick;$('one').value='';$('one').click();return}
-  const r=e.target.closest('[data-rm]');if(r){Object.assign(M.slots[r.dataset.rm],{blob:null,url:'',file:null,horiz:false});renderSlots();renderPoints()}
+  const r=e.target.closest('[data-rm]');if(r){Object.assign(M.slots[r.dataset.rm],{blob:null,url:'',file:null,horiz:false,orig:null,crop:null});renderSlots();renderPoints()}
 });
 $('slots').addEventListener('input',e=>{const t=e.target.closest('[data-txt]');if(t)M.slots[t.dataset.txt].texto=t.value});
-$('one').addEventListener('change',async()=>{const f=$('one').files[0];if(f&&pickFor)await setPhoto(pickFor,f)});
+$('one').addEventListener('change',async()=>{const f=$('one').files[0];if(f&&pickFor){await setPhoto(pickFor,f);if(M.slots[pickFor].blob)openCrop(pickFor)}});
 $('bulkBtn').addEventListener('click',()=>{$('bulk').value='';$('bulk').click()});
 $('bulk').addEventListener('change',async()=>{
   const fs=[...$('bulk').files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})).slice(0,SLOTS.length);
@@ -481,10 +557,77 @@ async function toJpeg(file){
   return {blob,horiz:w0>h0};
 }
 async function setPhoto(id,file,quiet){
-  try{const {blob,horiz}=await toJpeg(file);Object.assign(M.slots[id],{blob,horiz,url:URL.createObjectURL(blob)})}
+  try{const {blob,horiz}=await toJpeg(file);Object.assign(M.slots[id],{blob,horiz,orig:blob,crop:null,url:URL.createObjectURL(blob)})}
   catch(err){setStatus(err.message,'err');return}
   if(!quiet){renderSlots();renderPoints()}
 }
+
+/* ---------- Editor de foto: recortar (3:4), enderezar, girar ---------- */
+const C={id:null,src:null,img:null,z:1,a:0,px:0,py:0,rot:0};
+async function loadSrc(src){
+  if(src instanceof Blob){try{return await createImageBitmap(src)}catch(_){}}
+  return await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('No pude abrir la foto para editarla.'));i.src=src instanceof Blob?URL.createObjectURL(src):src});
+}
+function rot90(img,n){
+  if(!n)return img;const c=document.createElement('canvas'),odd=n%2;
+  c.width=odd?img.height:img.width;c.height=odd?img.width:img.height;
+  const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(n*Math.PI/2);x.drawImage(img,-img.width/2,-img.height/2);return c;
+}
+function baseScale(W,H){const t=Math.abs(C.a*Math.PI/180),iw=C.img.width,ih=C.img.height;return Math.max((W*Math.cos(t)+H*Math.sin(t))/iw,(W*Math.sin(t)+H*Math.cos(t))/ih)}
+function covers(W,H,px,py){
+  const s=baseScale(W,H)*C.z,t=C.a*Math.PI/180,hw=C.img.width*s/2+.5,hh=C.img.height*s/2+.5,co=Math.cos(t),si=Math.sin(t);
+  return [[-W/2,-H/2],[W/2,-H/2],[W/2,H/2],[-W/2,H/2]].every(([x,y])=>{x-=px;y-=py;return Math.abs(x*co+y*si)<=hw&&Math.abs(-x*si+y*co)<=hh});
+}
+function fitPan(W,H){let n=0;while(!covers(W,H,C.px,C.py)&&n++<60){C.px*=.9;C.py*=.9}if(!covers(W,H,C.px,C.py)){C.px=0;C.py=0}}
+function paint(ctx,W,H,k,grid){
+  const s=baseScale(W,H)*C.z;
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#111';ctx.fillRect(0,0,W*k,H*k);
+  ctx.setTransform(k,0,0,k,0,0);ctx.translate(W/2+C.px,H/2+C.py);ctx.rotate(C.a*Math.PI/180);ctx.scale(s,s);
+  ctx.imageSmoothingQuality='high';ctx.drawImage(C.img,-C.img.width/2,-C.img.height/2);
+  if(grid){ctx.setTransform(k,0,0,k,0,0);ctx.strokeStyle='#ffffff8c';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<6;i++){ctx.moveTo(W*i/6,0);ctx.lineTo(W*i/6,H);ctx.moveTo(0,H*i/6);ctx.lineTo(W,H*i/6)}ctx.stroke()}
+}
+function cDraw(){
+  const cv=$('cCan'),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width||!C.img)return;
+  if(C.rp){C.px=C.rp[0]*r.width;C.py=C.rp[1]*r.height;C.rp=null}
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+  fitPan(r.width,r.height);paint(cv.getContext('2d'),r.width,r.height,dpr,true);
+  $('cZoomV').textContent=(+C.z).toFixed(1)+'×';$('cAngV').textContent=(+C.a).toFixed(C.a%1?2:0).replace('.',',')+'°';
+}
+async function openCrop(id){
+  const sl=M.slots[id];if(!sl.url)return;
+  setStatus('Abriendo la foto…');
+  try{C.src=await loadSrc(sl.orig||sl.url)}catch(err){setStatus(err.message,'err');return}
+  Object.assign(C,{id,rot:0,z:1,a:0,px:0,py:0},sl.crop||{});C.rp=sl.crop?[sl.crop.px,sl.crop.py]:null;
+  C.img=rot90(C.src,C.rot);
+  $('cZoom').value=C.z;$('cAng').value=C.a;$('cropT').textContent='Editar foto · '+title(id);
+  $('crop').hidden=false;setStatus('Los cambios se publican en el sitio 1 o 2 minutos después de guardar.');
+  requestAnimationFrame(cDraw);
+}
+$('cZoom').addEventListener('input',e=>{C.z=+e.target.value;cDraw()});
+$('cAng').addEventListener('input',e=>{C.a=+e.target.value;cDraw()});
+$('cRot').addEventListener('click',()=>{C.rot=(C.rot+1)%4;C.img=rot90(C.src,C.rot);C.px=C.py=0;cDraw()});
+$('cReset').addEventListener('click',()=>{Object.assign(C,{rot:0,z:1,a:0,px:0,py:0});C.img=C.src;$('cZoom').value=1;$('cAng').value=0;cDraw()});
+$('cCancel').addEventListener('click',()=>{$('crop').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('crop').hidden)$('crop').hidden=true});
+let cd=null;
+$('cStage').addEventListener('pointerdown',e=>{e.preventDefault();$('cStage').setPointerCapture(e.pointerId);cd={x:e.clientX,y:e.clientY,px:C.px,py:C.py}});
+$('cStage').addEventListener('pointermove',e=>{
+  if(!cd)return;const r=$('cCan').getBoundingClientRect(),nx=cd.px+e.clientX-cd.x,ny=cd.py+e.clientY-cd.y;
+  if(covers(r.width,r.height,nx,ny)){C.px=nx;C.py=ny}else if(covers(r.width,r.height,nx,C.py))C.px=nx;else if(covers(r.width,r.height,C.px,ny))C.py=ny;
+  cDraw();
+});
+['pointerup','pointercancel'].forEach(ev=>$('cStage').addEventListener(ev,()=>{cd=null}));
+$('cStage').addEventListener('wheel',e=>{e.preventDefault();C.z=Math.max(1,Math.min(3,C.z-e.deltaY*.002));$('cZoom').value=C.z;cDraw()},{passive:false});
+$('cOk').addEventListener('click',async()=>{
+  const r=$('cCan').getBoundingClientRect(),k=1440/r.width,out=document.createElement('canvas');
+  out.width=1440;out.height=Math.round(r.height*k);
+  paint(out.getContext('2d'),r.width,r.height,k,false);
+  const blob=await new Promise(res=>out.toBlob(res,'image/jpeg',.85));
+  const sl=M.slots[C.id];
+  if(!sl.orig)sl.orig=sl.blob||sl.url;
+  Object.assign(sl,{blob,horiz:false,url:URL.createObjectURL(blob),crop:{rot:C.rot,z:C.z,a:C.a,px:C.px/r.width,py:C.py/r.height}});
+  $('crop').hidden=true;renderSlots();renderPoints();
+});
 
 /* ---------- Puntos arrastrables ---------- */
 function pts(view){return PUNTOS[view].filter(p=>M.slots[p.va].url).map(p=>({...p,...(M.points[view][p.k]||{})}))}
@@ -494,25 +637,47 @@ function renderPoints(){
   if(!sl.url){$('pwrap').innerHTML=`<div class="pstage"><p class="pempty">Subí la foto de <b>${esc(title(curView))}</b> para ubicar sus puntos.</p></div>`;return}
   const list=pts(curView);
   $('pwrap').innerHTML=`<div class="pstage" id="pstage"><img src="${esc(sl.url)}" alt="">
-   <svg viewBox="0 0 100 100" preserveAspectRatio="none">${list.map(p=>`<line data-ln="${p.k}" x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly}"/>`).join('')}</svg>
-   ${list.map(p=>`<span class="pd" data-k="${p.k}" data-part="p" style="left:${p.x}%;top:${p.y}%" title="${esc(p.texto)}"></span><span class="pl" data-k="${p.k}" data-part="l" style="left:${p.lx}%;top:${p.ly}%;transform:translate(${shift(p.lx)},-50%)">${esc(p.texto)}</span>`).join('')}
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none">${list.map((p,i)=>`<line data-i="${i}" data-ln="${p.k}" x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${p.y}"/>`).join('')}</svg>
+   ${list.map((p,i)=>`<span class="pd" data-k="${p.k}" data-part="p" style="left:${p.x}%;top:${p.y}%" title="${esc(p.texto)}"></span><span class="pl" data-i="${i}" style="left:${p.x}%;top:${p.y}%;transform:translate(-50%,-50%)">${esc(p.texto)}</span>`).join('')}
    ${list.length?'':'<p class="pempty" style="position:absolute;inset:auto 0 0;color:#fff">Todavía no hay fotos de las partes a las que llevan estos puntos.</p>'}</div>`;
+  P_LIST=list;const im=$('pstage').querySelector('img');im.complete?pLayout():im.addEventListener('load',pLayout);pLayout();
 }
+/* Acomoda las etiquetas solas: debajo del auto (o arriba si el punto está alto), sin pisarse ni tapar puntos */
+function placeLabels(box,list,labSel,topRes,botRes){
+  const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  const lt=topRes,lb=H-botRes;
+  const it=[...box.querySelectorAll(labSel)].map(el=>{const i=+el.dataset.i,p=list[i];return{el,i,px:p.x/100*W,py:p.y/100*H,w:el.offsetWidth,h:el.offsetHeight}});
+  if(!it.length)return;
+  const placed=[],d=it[0].h+10,cl=(t,x)=>Math.max(t.w/2+6,Math.min(W-t.w/2-6,x));
+  const inR=(px,py,q)=>Math.abs(px-q.x)<q.w/2+3&&Math.abs(py-q.y)<q.h/2+3;
+  const cross=(x1,y1,x2,y2,q)=>{for(let k=1;k<20;k++){const f=k/20;if(inR(x1+(x2-x1)*f,y1+(y2-y1)*f,q))return true}return false};
+  const ok=(x,y,t)=>y-t.h/2>=lt&&y+t.h/2<=lb&&!placed.some(q=>Math.abs(q.y-y)<(q.h+t.h)/2+6&&Math.abs(q.x-x)<(q.w+t.w)/2+8)&&!it.some(o=>Math.abs(o.px-x)<t.w/2+12&&Math.abs(o.py-y)<t.h/2+14)
+    &&!placed.some(q=>cross(t.px,t.py,x,y,q))&&!placed.some(q=>cross(q.px,q.py,q.x,q.y,{x,y,w:t.w,h:t.h}));
+  const find=(t,rows)=>{for(const y of rows)for(let s=0;s<=W*.5;s+=12)for(const x of s?[t.px+s,t.px-s]:[t.px]){const cx=cl(t,x);if(ok(cx,y,t))return[cx,y]}return[cl(t,t.px),Math.max(lt+t.h/2,Math.min(lb-t.h/2,rows[0]))]};
+  const set=(t,[x,y])=>{placed.push({x,y,w:t.w,h:t.h,px:t.px,py:t.py});t.el.style.left=x/W*100+'%';t.el.style.top=y/H*100+'%';t.el.style.transform='translate(-50%,-50%)';const ln=box.querySelector(`line[data-i="${t.i}"]`);if(ln){ln.setAttribute('x2',x/W*100);ln.setAttribute('y2',y/H*100)}};
+  const up=it.filter(t=>t.py<H*.3),dn=it.filter(t=>t.py>=H*.3).sort((a,b)=>a.px-b.px);
+  if(dn.length){const b=Math.min(Math.max(...dn.map(t=>t.py))+H*.12,lb-d/2);dn.forEach(t=>set(t,find(t,[b,b+d,b-d,b+2*d,b-2*d,b-3*d])))}
+  up.forEach(t=>{const b=t.py-H*.1;set(t,find(t,[b,b-d,b+d,b-2*d]))});
+}
+let P_LIST=[];
+function pLayout(){const b=$('pstage');if(!b||!P_LIST.length)return;const H=b.clientHeight;placeLabels(b,P_LIST,'.pl[data-i]',H*.08,GIRO.includes(curView)?H*.13:12)}
+new ResizeObserver(()=>pLayout()).observe(document.body);
 $('ptabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b){curView=b.dataset.view;renderPoints()}});
 $('pReset').addEventListener('click',()=>{M.points[curView]={};renderPoints()});
 let drag=null;
 $('pwrap').addEventListener('pointerdown',e=>{
-  const el=e.target.closest('[data-k]');if(!el)return;e.preventDefault();
+  const el=e.target.closest('.pd');if(!el)return;e.preventDefault();
   el.setPointerCapture(e.pointerId);drag={el,k:el.dataset.k,part:el.dataset.part,rect:$('pstage').getBoundingClientRect()};
 });
 $('pwrap').addEventListener('pointermove',e=>{
   if(!drag)return;
   const x=clamp((e.clientX-drag.rect.left)/drag.rect.width*100),y=clamp((e.clientY-drag.rect.top)/drag.rect.height*100);
   const base=PUNTOS[curView].find(p=>p.k===drag.k),cur=M.points[curView][drag.k]||{x:base.x,y:base.y,lx:base.lx,ly:base.ly};
-  if(drag.part==='p'){cur.x=x;cur.y=y;drag.el.style.left=x+'%';drag.el.style.top=y+'%'}
-  else{cur.lx=x;cur.ly=y;drag.el.style.left=x+'%';drag.el.style.top=y+'%';drag.el.style.transform=`translate(${shift(x)},-50%)`}
+  cur.x=x;cur.y=y;drag.el.style.left=x+'%';drag.el.style.top=y+'%';
   M.points[curView][drag.k]=cur;
-  const ln=document.querySelector(`[data-ln="${drag.k}"]`);if(ln){ln.setAttribute('x1',cur.x);ln.setAttribute('y1',cur.y);ln.setAttribute('x2',cur.lx);ln.setAttribute('y2',cur.ly)}
+  const ln=document.querySelector(`[data-ln="${drag.k}"]`);if(ln){ln.setAttribute('x1',x);ln.setAttribute('y1',y)}
+  const it=P_LIST.find(p=>p.k===drag.k);if(it){it.x=x;it.y=y}
+  pLayout();
 });
 ['pointerup','pointercancel'].forEach(ev=>$('pwrap').addEventListener(ev,()=>{drag=null}));
 

@@ -36,10 +36,18 @@ Tocás **Guardar y entrar** y listo. Desde ahí, para entrar solo usás tu usuar
 3. **Fotos**: 20 casilleros numerados (8 ángulos + 12 detalles), siempre en el mismo orden. Tocás cada uno y subís la foto.
    - Atajo: si sacaste las fotos en el orden de la lista, tocá **Subir varias en orden**, elegí todas, y se acomodan solas (por el nombre de archivo, como salen de la cámara).
    - Las fotos se achican solas antes de subir, no hace falta editarlas.
-4. **Puntos**: en cada ángulo y en "Al volante", arrastrá cada punto a su parte y la etiqueta a donde se lea bien.
+   - **Editar foto**: al subir una foto sola se abre el editor; con varias, tocá **Editar** en el casillero. Ahí podés **recortar** (arrastrando y con zoom), **enderezar** (con la cuadrícula de guía) y **girar 90°**. Siempre queda en vertical 3:4.
+4. **Puntos**: en cada ángulo y en "Al volante", arrastrá cada punto rojo a su parte del auto. Las etiquetas se acomodan solas.
 5. **Guardar y publicar**. En 1–2 minutos aparece en el sitio.
 
 Para cambiar algo después: entrás, tocás el modelo, cambiás y volvés a guardar.
+
+## Logos
+
+En el panel, arriba de todo, está **Logo de CityDrive** → *Subir logo*. Y en cada marca, el botón *Subir logo*.
+- Ideal: **PNG con fondo transparente** o **SVG**. También acepta JPG.
+- Se muestran sobre un recuadro blanco, así que andan bien los logos de color oscuro.
+- Para cambiar uno, tocás *Cambiar logo* y subís el nuevo.
 
 ## Orden de las fotos (siempre el mismo)
 

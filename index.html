@@ -25,6 +25,11 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <style>
 header{background:var(--stage);color:#fff;padding:20px 0 14px}
 header h1{font-size:clamp(28px,5vw,44px);font-weight:800}
+.sl{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:7px 12px;margin-bottom:14px}
+.sl img{height:30px;width:auto;max-width:180px;display:block}
+.hrow{display:flex;align-items:center;gap:14px}
+.hl{flex:none;display:flex;align-items:center;justify-content:center;width:58px;height:58px;background:#fff;border-radius:12px;padding:7px}
+.hl img{width:100%;height:100%;object-fit:contain;display:block}
 header p{margin:4px 0 0;color:#b9bec8;font-size:15px}
 nav.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:#9aa0ab;padding-top:10px}
 nav.crumbs button{background:none;border:0;padding:6px 0;color:#dfe2e7;text-decoration:underline;text-underline-offset:3px}
@@ -32,7 +37,8 @@ nav.crumbs b{color:#fff;font-weight:600}
 </style>
 <header>
   <div class="wrap">
-    <h1 id="hTitle">Recorré el auto</h1>
+    <a class="sl" id="siteLogo" href="#" hidden aria-label="Inicio"><img alt="CityDrive"></a>
+    <div class="hrow"><span class="hl" id="hLogo" hidden><img alt=""></span><h1 id="hTitle">Recorré el auto</h1></div>
     <p id="hSub">Elegí la marca y el modelo para verlo por dentro y por fuera.</p>
     <nav class="crumbs" id="crumbs" aria-label="Ubicación"></nav>
   </div>
@@ -45,13 +51,15 @@ nav.crumbs b{color:#fff;font-weight:600}
 .brands button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .brands button:hover,.models button:hover{border-color:var(--acc)}
 .brands b{font-family:Archivo,Inter,sans-serif;font-size:22px;line-height:1.1}
+.brands .bl{display:flex;align-items:center;justify-content:center;height:72px;background:#fff;border-radius:10px;padding:10px;border:1px solid #e6e6e6}
+.brands .bl img{width:100%;height:100%;object-fit:contain;display:block}
 .brands span,.models span{font-size:14px;color:var(--mute)}
 .models{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .models button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;text-align:left}
 .models img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#1c1f25}
 .models div{padding:10px 12px 12px}
 .models b{display:block;font-size:17px}
-.msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--mute)}
+.msg{grid-column:1/-1;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--mute)}
 </style>
 <main>
 <section class="wrap pick" id="pickBrand" hidden>
@@ -136,13 +144,14 @@ function crumbs(parts){$('crumbs').innerHTML=parts.map((p,i)=>i<parts.length-1?`
 const src=f=>dir+'/'+f;
 
 /* ---------- Marcas y modelos ---------- */
+function brandLogo(b){const h=$('hLogo');h.hidden=!(b&&b.logo);if(b&&b.logo)h.querySelector('img').src=b.logo}
 function showBrands(){
-  screen('pickBrand');$('hTitle').textContent='Recorré el auto';$('hSub').textContent='Elegí la marca y el modelo para verlo por dentro y por fuera.';
+  brandLogo(null);screen('pickBrand');$('hTitle').textContent='Recorré el auto';$('hSub').textContent='Elegí la marca y el modelo para verlo por dentro y por fuera.';
   crumbs([['Marcas','']]);
-  $('brands').innerHTML=cat.marcas.length?cat.marcas.map(m=>`<button data-nav="${esc(m.id)}"><b>${esc(m.nombre)}</b><span>${m.modelos.length} ${m.modelos.length===1?'modelo':'modelos'}</span></button>`).join(''):'<p class="msg">Todavía no hay autos cargados.</p>';
+  $('brands').innerHTML=cat.marcas.length?cat.marcas.map(m=>`<button data-nav="${esc(m.id)}">${m.logo?`<span class="bl"><img src="${esc(m.logo)}" alt="" loading="lazy"></span>`:''}<b>${esc(m.nombre)}</b><span>${m.modelos.length} ${m.modelos.length===1?'modelo':'modelos'}</span></button>`).join(''):'<p class="msg">Todavía no hay autos cargados.</p>';
 }
 function showModels(b){
-  screen('pickModel');$('hTitle').textContent=b.nombre;$('hSub').textContent='Elegí el modelo que querés recorrer.';
+  brandLogo(b);screen('pickModel');$('hTitle').textContent=b.nombre;$('hSub').textContent='Elegí el modelo que querés recorrer.';
   $('modelsTitle').textContent='Modelos de '+b.nombre;crumbs([['Marcas',''],[b.nombre,b.id]]);
   $('models').innerHTML=b.modelos.length?b.modelos.map(m=>`<button data-nav="${esc(b.id+'--'+m.id)}"><img src="${esc(m.carpeta+'/'+(m.portada||'frente.jpg'))}" alt="" loading="lazy"><div><b>${esc(m.nombre)}</b><span>${esc(m.version||'Ver recorrido')}</span></div></button>`).join(''):'<p class="msg">Esta marca todavía no tiene modelos cargados.</p>';
 }
@@ -152,7 +161,7 @@ async function showTour(b,m){
   const sc=tour.escenas||{};
   ring=(tour.giro||tour.vistas||[]).filter(k=>sc[k]);
   if(!ring.length){fail('Este auto todavía no tiene fotos de afuera.');return}
-  screen('tour');$('hTitle').textContent=b.nombre+' '+m.nombre;$('hSub').textContent=m.version||'Girá el auto y tocá los puntos para ver cada parte.';
+  brandLogo(b);screen('tour');$('hTitle').textContent=b.nombre+' '+m.nombre;$('hSub').textContent=m.version||'Girá el auto y tocá los puntos para ver cada parte.';
   crumbs([['Marcas',''],[b.nombre,b.id],[m.nombre,b.id+'--'+m.id]]);
   ring.forEach(k=>{const i=new Image();i.src=src(sc[k].foto)});
   const det=Object.keys(sc).filter(k=>!ring.includes(k));
@@ -169,14 +178,37 @@ function show(id,origin,push=true,anim=true){
   cur=id;const s=sc[id],sp=(s.puntos||[]).filter(p=>sc[p.va]);
   const v=$('view');
   v.innerHTML=`<img src="${esc(src(s.foto))}" alt="${esc(s.titulo)}" draggable="false">`
-   +`<svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${sp.map(p=>`<line x1="${num(p.x)}" y1="${num(p.y)}" x2="${num(p.lx)}" y2="${num(p.ly)}"/>`).join('')}</svg>`
-   +sp.map(p=>{const o=num(p.x)+'% '+num(p.y)+'%';return `<button class="spot" style="left:${num(p.x)}%;top:${num(p.y)}%" data-to="${esc(p.va)}" data-o="${o}" aria-label="${esc(p.texto)}"></button><button class="lab" style="left:${num(p.lx)}%;top:${num(p.ly)}%;transform:translate(${shift(num(p.lx))},-50%)" data-to="${esc(p.va)}" data-o="${o}" tabindex="-1">${esc(p.texto)}</button>`}).join('');
+   +`<svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${sp.map((p,i)=>`<line data-i="${i}" x1="${num(p.x)}" y1="${num(p.y)}" x2="${num(p.x)}" y2="${num(p.y)}"/>`).join('')}</svg>`
+   +sp.map((p,i)=>{const o=num(p.x)+'% '+num(p.y)+'%';return `<button class="spot" style="left:${num(p.x)}%;top:${num(p.y)}%" data-to="${esc(p.va)}" data-o="${o}" aria-label="${esc(p.texto)}"></button><button class="lab" data-i="${i}" style="left:${num(p.x)}%;top:${num(p.y)}%;transform:translate(-50%,-50%)" data-to="${esc(p.va)}" data-o="${o}" tabindex="-1">${esc(p.texto)}</button>`}).join('');
+  curPts=sp.map(p=>({x:num(p.x),y:num(p.y)}));
   if(anim){v.style.transformOrigin=origin||'50% 50%';v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}else v.classList.remove('in');
   $('top').innerHTML=inRing?`<span class="ttl">${esc(s.titulo)}</span>`:`<button class="pill" id="back">‹ Volver</button><span class="ttl">${esc(s.titulo)}</span>`;
   $('ring').hidden=!inRing;if(inRing)drawRing();
+  layout();
   $('sTitle').textContent=s.titulo;$('sNote').textContent=s.texto||'';
   document.querySelectorAll('#strip button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));
 }
+/* Acomoda las etiquetas solas: debajo del auto (o arriba si el punto está alto), sin pisarse ni tapar puntos */
+function placeLabels(box,list,labSel,topRes,botRes){
+  const W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  const lt=topRes,lb=H-botRes;
+  const it=[...box.querySelectorAll(labSel)].map(el=>{const i=+el.dataset.i,p=list[i];return{el,i,px:p.x/100*W,py:p.y/100*H,w:el.offsetWidth,h:el.offsetHeight}});
+  if(!it.length)return;
+  const placed=[],d=it[0].h+10,cl=(t,x)=>Math.max(t.w/2+6,Math.min(W-t.w/2-6,x));
+  const inR=(px,py,q)=>Math.abs(px-q.x)<q.w/2+3&&Math.abs(py-q.y)<q.h/2+3;
+  const cross=(x1,y1,x2,y2,q)=>{for(let k=1;k<20;k++){const f=k/20;if(inR(x1+(x2-x1)*f,y1+(y2-y1)*f,q))return true}return false};
+  const ok=(x,y,t)=>y-t.h/2>=lt&&y+t.h/2<=lb&&!placed.some(q=>Math.abs(q.y-y)<(q.h+t.h)/2+6&&Math.abs(q.x-x)<(q.w+t.w)/2+8)&&!it.some(o=>Math.abs(o.px-x)<t.w/2+12&&Math.abs(o.py-y)<t.h/2+14)
+    &&!placed.some(q=>cross(t.px,t.py,x,y,q))&&!placed.some(q=>cross(q.px,q.py,q.x,q.y,{x,y,w:t.w,h:t.h}));
+  const find=(t,rows)=>{for(const y of rows)for(let s=0;s<=W*.5;s+=12)for(const x of s?[t.px+s,t.px-s]:[t.px]){const cx=cl(t,x);if(ok(cx,y,t))return[cx,y]}return[cl(t,t.px),Math.max(lt+t.h/2,Math.min(lb-t.h/2,rows[0]))]};
+  const set=(t,[x,y])=>{placed.push({x,y,w:t.w,h:t.h,px:t.px,py:t.py});t.el.style.left=x/W*100+'%';t.el.style.top=y/H*100+'%';t.el.style.transform='translate(-50%,-50%)';const ln=box.querySelector(`line[data-i="${t.i}"]`);if(ln){ln.setAttribute('x2',x/W*100);ln.setAttribute('y2',y/H*100)}};
+  const up=it.filter(t=>t.py<H*.3),dn=it.filter(t=>t.py>=H*.3).sort((a,b)=>a.px-b.px);
+  if(dn.length){const b=Math.min(Math.max(...dn.map(t=>t.py))+H*.12,lb-d/2);dn.forEach(t=>set(t,find(t,[b,b+d,b-d,b+2*d,b-2*d,b-3*d])))}
+  up.forEach(t=>{const b=t.py-H*.1;set(t,find(t,[b,b-d,b+d,b-2*d]))});
+}
+let curPts=[];
+function layout(){const r=$('ring');placeLabels($('view'),curPts,'.lab[data-i]',54,r.hidden?12:r.offsetHeight+16)}
+new ResizeObserver(layout).observe($('view'));
+document.fonts&&document.fonts.ready.then(layout);
 function drawRing(){
   const n=ring.length,i=ring.indexOf(cur);
   const t=ring.map((k,j)=>{const a=Math.PI/2+j*2*Math.PI/n;return `<circle class="tick${j===i?' on':''}" data-go="${esc(k)}" cx="${(100+88*Math.cos(a)).toFixed(1)}" cy="${(22+15*Math.sin(a)).toFixed(1)}" r="${j===i?6:4}"><title>${esc(tour.escenas[k].titulo)}</title></circle>`}).join('');
@@ -215,6 +247,7 @@ addEventListener('hashchange',route);
 
 document.addEventListener('click',e=>{
   if(moved){e.preventDefault();return}
+  if(e.target.closest('#siteLogo')){e.preventDefault();go('');scrollTo({top:0});return}
   const n=e.target.closest('[data-nav]');if(n){go(n.dataset.nav);scrollTo({top:0});return}
   if(e.target.closest('#back')){back();return}
   const st=e.target.closest('[data-step]');if(st){step(+st.dataset.step);return}
@@ -227,7 +260,7 @@ document.addEventListener('keydown',e=>{
   if(ring.includes(cur)&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))step(e.key==='ArrowRight'?1:-1);
 });
 
-getJSON('catalogo.json').then(c=>{cat=c;route()}).catch(()=>fail('No pude leer el catálogo. Si abriste el archivo desde la compu, tiene que verse desde la dirección de GitHub Pages.'));
+getJSON('catalogo.json').then(c=>{cat=c;if(c.logo){const a=$('siteLogo');a.querySelector('img').src=c.logo;a.hidden=false}route()}).catch(()=>fail('No pude leer el catálogo. Si abriste el archivo desde la compu, tiene que verse desde la dirección de GitHub Pages.'));
 }
 </script>
 </body>
