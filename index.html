@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recorré el auto · CityDrive</title>
-<meta name="claude:search" content="Sitio de recorridos interactivos de autos: se elige la marca, después el modelo, y se recorre el auto por fotos tocando puntos marcados como capó, óptica, llantas, puertas, habitáculo, plazas traseras y baúl. Cada detalle se abre a pantalla completa con botón Volver. Funciona como showroom virtual o tour de concesionaria.">
+<meta name="claude:search" content="Showroom virtual de autos: se elige la marca y el modelo, y se gira el auto 360° en 8 ángulos arrastrando la foto o con flechas. Cada ángulo tiene puntos marcados con una línea hasta su etiqueta, como ver la óptica, la llanta, abrir la puerta o el baúl, que abren la foto de detalle a pantalla completa. Pensado para el celular, con fotos verticales.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -23,25 +23,19 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <body>
 
 <style>
-header{background:var(--stage);color:#fff;padding:22px 0 18px}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+header{background:var(--stage);color:#fff;padding:20px 0 14px}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:800}
 header p{margin:4px 0 0;color:#b9bec8;font-size:15px}
-nav.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:#9aa0ab;padding-top:12px}
+nav.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:#9aa0ab;padding-top:10px}
 nav.crumbs button{background:none;border:0;padding:6px 0;color:#dfe2e7;text-decoration:underline;text-underline-offset:3px}
 nav.crumbs b{color:#fff;font-weight:600}
-.edit{background:transparent;border:1px solid #3a3e47;border-radius:999px;padding:10px 16px;min-height:44px;font-size:14px;color:#dfe2e7}
-.edit[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 <header>
   <div class="wrap">
-    <div>
-      <h1 id="hTitle">Recorré el auto</h1>
-      <p id="hSub">Elegí la marca y el modelo para verlo por dentro y por fuera.</p>
-    </div>
-    <button class="edit" id="editBtn" aria-pressed="false" hidden>Ubicar puntos</button>
+    <h1 id="hTitle">Recorré el auto</h1>
+    <p id="hSub">Elegí la marca y el modelo para verlo por dentro y por fuera.</p>
+    <nav class="crumbs" id="crumbs" aria-label="Ubicación"></nav>
   </div>
-  <div class="wrap"><nav class="crumbs" id="crumbs" aria-label="Ubicación"></nav></div>
 </header>
 
 <style>
@@ -49,16 +43,14 @@ nav.crumbs b{color:#fff;font-weight:600}
 .pick h2{font-size:clamp(24px,3.5vw,32px);font-weight:800;margin-bottom:16px}
 .brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .brands button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:left;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.brands button:hover{border-color:var(--acc)}
+.brands button:hover,.models button:hover{border-color:var(--acc)}
 .brands b{font-family:Archivo,Inter,sans-serif;font-size:22px;line-height:1.1}
-.brands span{font-size:14px;color:var(--mute)}
-.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.brands span,.models span{font-size:14px;color:var(--mute)}
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 .models button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;text-align:left}
-.models button:hover{border-color:var(--acc)}
-.models img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1c1f25}
-.models div{padding:12px 14px 14px}
-.models b{display:block;font-size:18px}
-.models span{font-size:14px;color:var(--mute)}
+.models img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#1c1f25}
+.models div{padding:10px 12px 12px}
+.models b{display:block;font-size:17px}
 .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--mute)}
 </style>
 <main>
@@ -73,10 +65,10 @@ nav.crumbs b{color:#fff;font-weight:600}
 <section class="wrap pick" id="error" hidden><p class="msg" id="errorTxt"></p></section>
 
 <style>
-.stagebar{background:var(--stage);padding:4px 0 22px}
-.frame{position:relative;border-radius:14px;overflow:hidden;background:#1c1f25}
+.stagebar{background:var(--stage);padding:4px 0 20px}
+.frame{position:relative;margin:0 auto;width:min(100%,calc((100svh - 150px) * .75),620px);border-radius:16px;overflow:hidden;background:#1c1f25;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .view{position:relative;line-height:0}
-.view>img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.view>img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .view.in{animation:zin .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes zin{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:none}}
 .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -85,31 +77,30 @@ nav.crumbs b{color:#fff;font-weight:600}
 .spot::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#ffffff40;animation:pulse 2s ease-out infinite}
 .spot::after{content:"";width:22px;height:22px;border-radius:50%;border:2.5px solid #fff;background:radial-gradient(#fff 0 3.5px,#0004 4.5px);box-shadow:0 1px 6px #0008}
 @keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.25);opacity:0}}
-.lab{position:absolute;border:0;background:#2b2e35d9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:14px;font-weight:500;line-height:1;padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 10px #0005}
+.lab{position:absolute;border:0;background:#2b2e35d9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:13px;font-weight:500;line-height:1;padding:8px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 10px #0005}
 .lab:hover,.spot:hover+.lab{background:var(--acc)}
-@media(max-width:600px){.lab{font-size:12px;padding:7px 10px}}
-.top{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:12px;line-height:1}
+@media(max-width:420px){.lab{font-size:12px;padding:7px 10px}}
+.top{position:absolute;left:12px;top:12px;right:12px;display:flex;align-items:center;gap:10px;line-height:1.2;pointer-events:none}
+.top>*{pointer-events:auto}
 .pill{border:0;background:#2b2e35d9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-radius:999px;padding:0 16px;min-height:44px;font-weight:600;box-shadow:0 2px 10px #0005}
-.ttl{color:#fff;font-weight:600;font-size:17px;text-shadow:0 1px 6px #000a}
-.seg{display:flex;background:#2b2e35d9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:4px}
-.seg button{border:0;background:none;color:#dfe2e7;border-radius:999px;padding:0 16px;min-height:38px;font-weight:600}
-.seg button[aria-pressed=true]{background:#fff;color:#15171c}
-.coord{position:absolute;left:12px;bottom:12px;right:12px;display:none;flex-wrap:wrap;gap:8px;align-items:center;background:#000d;color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35}
-.editing .coord{display:flex}
-.editing .view{cursor:crosshair}
-.coord code{font-size:13px;background:#ffffff1a;padding:4px 6px;border-radius:6px;overflow-wrap:anywhere}
-.coord button{background:var(--acc);border:0;border-radius:8px;padding:8px 12px;color:#fff;min-height:36px}
-.chips{display:none}
-@media(max-width:700px){.lab,.lines{display:none}.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}.chips button{background:#2b2e35;border:0;color:#fff;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:500}.spot::after{width:20px;height:20px}}
-.mark{position:absolute;width:16px;height:16px;border:2px dashed #ff6b61;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
-.info{padding-block:22px 6px}
-.info h2{font-size:clamp(26px,4vw,36px);font-weight:800}
-.info p{margin:6px 0 0;max-width:65ch;color:var(--mute)}
-.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 34px}
-.strip button{flex:none;scroll-snap-align:start;width:132px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:left;font-size:14px;font-weight:500}
+.ttl{color:#fff;font-weight:600;font-size:16px;text-shadow:0 1px 6px #000c}
+.ring{position:absolute;left:0;right:0;bottom:10px;display:grid;grid-template-columns:44px minmax(0,190px) 44px;justify-content:center;align-items:center;gap:14px;line-height:1.2}
+.ring .arr{width:44px;height:44px;border-radius:50%;border:1.5px solid #ffffffcc;background:#0003;color:#fff;font-size:22px;display:grid;place-items:center}
+.dial{position:relative;height:44px}
+.dial svg{width:100%;height:100%;overflow:visible}
+.dial .tick{fill:#ffffff80;cursor:pointer}
+.dial .tick.on{fill:#fff}
+.dial span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600;text-shadow:0 1px 4px #000;pointer-events:none}
+.ring p{grid-column:1/-1;margin:2px 0 0;text-align:center;color:#ffffffd9;font-size:13px;text-shadow:0 1px 4px #000}
+.info{padding-block:18px 4px;text-align:center}
+.info h2{font-size:clamp(24px,4vw,32px);font-weight:800}
+.info p{margin:6px auto 0;max-width:60ch;color:var(--mute)}
+.dets h3{font-size:15px;margin:18px 0 0;color:var(--mute);font-weight:600}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 34px}
+.strip button{flex:none;scroll-snap-align:start;width:112px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px;text-align:left;font-size:13px;font-weight:500}
 .strip button[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.strip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#1c1f25}
-.strip span{display:block;padding:0 4px 4px}
+.strip img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;margin-bottom:5px;background:#1c1f25}
+.strip span{display:block;padding:0 3px 3px;line-height:1.25}
 </style>
 <div id="tour" hidden>
   <section class="stagebar">
@@ -117,16 +108,15 @@ nav.crumbs b{color:#fff;font-weight:600}
       <div class="frame" id="frame">
         <div class="view" id="view"></div>
         <div class="top" id="top"></div>
-        <div class="coord"><span id="coordTxt"></span><button id="copyBtn" hidden>Copiar</button></div>
+        <div class="ring" id="ring"></div>
       </div>
-      <div class="chips" id="chips"></div>
     </div>
   </section>
   <section class="wrap info" aria-live="polite">
     <h2 id="sTitle"></h2>
     <p id="sNote"></p>
   </section>
-  <section class="wrap"><div class="strip" id="strip" aria-label="Todas las partes"></div></section>
+  <section class="wrap dets"><h3 id="detH">Detalles</h3><div class="strip" id="strip" aria-label="Detalles"></div></section>
 </div>
 </main>
 
@@ -135,99 +125,109 @@ nav.crumbs b{color:#fff;font-weight:600}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const num=v=>Math.max(0,Math.min(100,+v||0));
-const shift=lx=>lx>75?'-88%':lx<25?'-12%':'-50%';
-const canEdit=/editar/.test(location.search);
-const hint='Tocá la foto: primero dónde va el punto, después dónde va la etiqueta.';
+const shift=lx=>lx>72?'-88%':lx<28?'-12%':'-50%';
 
-let cat=null,brand=null,model=null,tour=null,dir='',stack=[],cur=null,editing=false,pick=null;
+let cat=null,tour=null,ring=[],dir='',stack=[],cur=null;
 
 async function getJSON(p){const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw new Error(p);return r.json()}
-function fail(t){['pickBrand','pickModel','tour'].forEach(i=>$(i).hidden=true);$('error').hidden=false;$('errorTxt').textContent=t}
-function screen(id){['pickBrand','pickModel','tour','error'].forEach(i=>$(i).hidden=i!==id);$('editBtn').hidden=!(canEdit&&id==='tour')}
+function fail(t){screen('error');$('errorTxt').textContent=t}
+function screen(id){['pickBrand','pickModel','tour','error'].forEach(i=>$(i).hidden=i!==id)}
 function crumbs(parts){$('crumbs').innerHTML=parts.map((p,i)=>i<parts.length-1?`<button data-nav="${esc(p[1])}">${esc(p[0])}</button><span>›</span>`:`<b>${esc(p[0])}</b>`).join(' ')}
-const img=(file,alt)=>`<img src="${esc(dir+'/'+file)}" alt="${esc(alt)}" loading="lazy">`;
+const src=f=>dir+'/'+f;
 
-/* ---------- Pantallas ---------- */
+/* ---------- Marcas y modelos ---------- */
 function showBrands(){
-  brand=model=null;screen('pickBrand');
-  $('hTitle').textContent='Recorré el auto';$('hSub').textContent='Elegí la marca y el modelo para verlo por dentro y por fuera.';
+  screen('pickBrand');$('hTitle').textContent='Recorré el auto';$('hSub').textContent='Elegí la marca y el modelo para verlo por dentro y por fuera.';
   crumbs([['Marcas','']]);
-  $('brands').innerHTML=cat.marcas.map(m=>`<button data-nav="${esc(m.id)}"><b>${esc(m.nombre)}</b><span>${m.modelos.length} ${m.modelos.length===1?'modelo':'modelos'}</span></button>`).join('');
+  $('brands').innerHTML=cat.marcas.length?cat.marcas.map(m=>`<button data-nav="${esc(m.id)}"><b>${esc(m.nombre)}</b><span>${m.modelos.length} ${m.modelos.length===1?'modelo':'modelos'}</span></button>`).join(''):'<p class="msg">Todavía no hay autos cargados.</p>';
 }
 function showModels(b){
-  brand=b;model=null;screen('pickModel');
-  $('hTitle').textContent=b.nombre;$('hSub').textContent='Elegí el modelo que querés recorrer.';
-  $('modelsTitle').textContent=`Modelos de ${b.nombre}`;
-  crumbs([['Marcas',''],[b.nombre,b.id]]);
-  $('models').innerHTML=b.modelos.map(m=>`<button data-nav="${esc(b.id+'--'+m.id)}"><img src="${esc(m.carpeta+'/'+(m.portada||'frente.jpg'))}" alt="" loading="lazy"><div><b>${esc(m.nombre)}</b><span>${esc(m.version||'Ver recorrido')}</span></div></button>`).join('');
+  screen('pickModel');$('hTitle').textContent=b.nombre;$('hSub').textContent='Elegí el modelo que querés recorrer.';
+  $('modelsTitle').textContent='Modelos de '+b.nombre;crumbs([['Marcas',''],[b.nombre,b.id]]);
+  $('models').innerHTML=b.modelos.length?b.modelos.map(m=>`<button data-nav="${esc(b.id+'--'+m.id)}"><img src="${esc(m.carpeta+'/'+(m.portada||'frente.jpg'))}" alt="" loading="lazy"><div><b>${esc(m.nombre)}</b><span>${esc(m.version||'Ver recorrido')}</span></div></button>`).join(''):'<p class="msg">Esta marca todavía no tiene modelos cargados.</p>';
 }
 async function showTour(b,m){
-  brand=b;model=m;dir=m.carpeta;
-  try{tour=await getJSON(dir+'/recorrido.json')}catch(e){fail(`No encontré el archivo ${dir}/recorrido.json. Revisá que la carpeta exista y que el archivo esté bien escrito.`);return}
-  screen('tour');
-  $('hTitle').textContent=`${b.nombre} ${m.nombre}`;$('hSub').textContent='Tocá los puntos para ver cada parte de cerca.';
+  dir=m.carpeta;
+  try{tour=await getJSON(dir+'/recorrido.json')}catch(e){fail('No encontré el recorrido de este auto. Volvé a guardarlo desde el panel.');return}
+  const sc=tour.escenas||{};
+  ring=(tour.giro||tour.vistas||[]).filter(k=>sc[k]);
+  if(!ring.length){fail('Este auto todavía no tiene fotos de afuera.');return}
+  screen('tour');$('hTitle').textContent=b.nombre+' '+m.nombre;$('hSub').textContent=m.version||'Girá el auto y tocá los puntos para ver cada parte.';
   crumbs([['Marcas',''],[b.nombre,b.id],[m.nombre,b.id+'--'+m.id]]);
-  const sc=tour.escenas;
-  $('strip').innerHTML=Object.entries(sc).map(([k,s])=>`<button data-go="${esc(k)}">${img(s.foto,'')}<span>${esc(s.titulo)}</span></button>`).join('');
-  stack=[];cur=null;show(tour.vistas[0]);
+  ring.forEach(k=>{const i=new Image();i.src=src(sc[k].foto)});
+  const det=Object.keys(sc).filter(k=>!ring.includes(k));
+  $('detH').hidden=!det.length;
+  $('strip').innerHTML=det.map(k=>`<button data-go="${esc(k)}"><img src="${esc(src(sc[k].foto))}" alt="" loading="lazy"><span>${esc(sc[k].titulo)}</span></button>`).join('');
+  stack=[];cur=null;show(ring[0],null,false,true);
 }
 
 /* ---------- Recorrido ---------- */
-function show(id,origin,push=true){
-  const sc=tour.escenas,views=tour.vistas;
-  if(!sc[id])id=views[0];
+function show(id,origin,push=true,anim=true){
+  const sc=tour.escenas;if(!sc[id])id=ring[0];
   if(push&&cur&&cur!==id)stack.push(cur);
-  if(views.includes(id))stack=[];
+  const inRing=ring.includes(id);if(inRing)stack=[];
   cur=id;const s=sc[id],sp=(s.puntos||[]).filter(p=>sc[p.va]);
-  const view=$('view');
-  view.innerHTML=img(s.foto,s.titulo).replace(' loading="lazy"','')
+  const v=$('view');
+  v.innerHTML=`<img src="${esc(src(s.foto))}" alt="${esc(s.titulo)}" draggable="false">`
    +`<svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${sp.map(p=>`<line x1="${num(p.x)}" y1="${num(p.y)}" x2="${num(p.lx)}" y2="${num(p.ly)}"/>`).join('')}</svg>`
-   +sp.map(p=>{const o=`${num(p.x)}% ${num(p.y)}%`;return `<button class="spot" style="left:${num(p.x)}%;top:${num(p.y)}%" data-to="${esc(p.va)}" data-o="${o}" aria-label="${esc(p.texto)}"></button><button class="lab" style="left:${num(p.lx)}%;top:${num(p.ly)}%;transform:translate(${shift(num(p.lx))},-50%)" data-to="${esc(p.va)}" data-o="${o}" tabindex="-1">${esc(p.texto)}</button>`}).join('');
-  $('chips').innerHTML=sp.map(p=>`<button data-to="${esc(p.va)}" data-o="${num(p.x)}% ${num(p.y)}%">${esc(p.texto)}</button>`).join('');
-  view.style.transformOrigin=origin||'50% 50%';
-  view.classList.remove('in');void view.offsetWidth;view.classList.add('in');
-  $('top').innerHTML=views.includes(id)
-   ?(views.length>1?`<div class="seg">${views.map(v=>`<button data-go="${esc(v)}" aria-pressed="${v===id}">${esc(sc[v].titulo)}</button>`).join('')}</div>`:'')
-   :`<button class="pill" id="back">‹ Volver</button><span class="ttl">${esc(s.titulo)}</span>`;
+   +sp.map(p=>{const o=num(p.x)+'% '+num(p.y)+'%';return `<button class="spot" style="left:${num(p.x)}%;top:${num(p.y)}%" data-to="${esc(p.va)}" data-o="${o}" aria-label="${esc(p.texto)}"></button><button class="lab" style="left:${num(p.lx)}%;top:${num(p.ly)}%;transform:translate(${shift(num(p.lx))},-50%)" data-to="${esc(p.va)}" data-o="${o}" tabindex="-1">${esc(p.texto)}</button>`}).join('');
+  if(anim){v.style.transformOrigin=origin||'50% 50%';v.classList.remove('in');void v.offsetWidth;v.classList.add('in')}else v.classList.remove('in');
+  $('top').innerHTML=inRing?`<span class="ttl">${esc(s.titulo)}</span>`:`<button class="pill" id="back">‹ Volver</button><span class="ttl">${esc(s.titulo)}</span>`;
+  $('ring').hidden=!inRing;if(inRing)drawRing();
   $('sTitle').textContent=s.titulo;$('sNote').textContent=s.texto||'';
   document.querySelectorAll('#strip button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===id));
-  pick=null;$('coordTxt').textContent=hint;$('copyBtn').hidden=true;
 }
-function back(){show(stack.pop()||tour.vistas[0],null,false)}
+function drawRing(){
+  const n=ring.length,i=ring.indexOf(cur);
+  const t=ring.map((k,j)=>{const a=Math.PI/2+j*2*Math.PI/n;return `<circle class="tick${j===i?' on':''}" data-go="${esc(k)}" cx="${(100+88*Math.cos(a)).toFixed(1)}" cy="${(22+15*Math.sin(a)).toFixed(1)}" r="${j===i?6:4}"><title>${esc(tour.escenas[k].titulo)}</title></circle>`}).join('');
+  $('ring').innerHTML=(n>1?`<button class="arr" data-step="-1" aria-label="Girar a la izquierda">‹</button>`:'<span></span>')
+   +`<div class="dial"><svg viewBox="0 0 200 44"><ellipse cx="100" cy="22" rx="88" ry="15" fill="#0006" stroke="#ffffff8c" stroke-width="1.2"/>${t}</svg><span>360°</span></div>`
+   +(n>1?`<button class="arr" data-step="1" aria-label="Girar a la derecha">›</button>`:'<span></span>')
+   +(n>1?'<p>Arrastrá para girar · Tocá para abrir</p>':'');
+}
+function step(d){const n=ring.length,i=ring.indexOf(cur);show(ring[((i+d)%n+n)%n],null,false,false)}
+function back(){show(stack.pop()||ring[0],null,false)}
 
-/* ---------- Navegación por dirección (#marca--modelo) ---------- */
+/* Arrastrar la foto para girar */
+let drag=null,moved=false;
+$('frame').addEventListener('pointerdown',e=>{
+  if(!ring.includes(cur)||e.target.closest('.ring,.top'))return;
+  drag={x:e.clientX,start:ring.indexOf(cur),last:0};moved=false;
+});
+addEventListener('pointermove',e=>{
+  if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>8)moved=true;
+  const w=$('frame').clientWidth/Math.max(4,ring.length*.75);
+  const st=Math.trunc(-dx/w);
+  if(st!==drag.last){drag.last=st;const n=ring.length;show(ring[((drag.start+st)%n+n)%n],null,false,false)}
+});
+addEventListener('pointerup',()=>{drag=null;setTimeout(()=>moved=false,0)});
+addEventListener('pointercancel',()=>{drag=null});
+
+/* ---------- Dirección (#marca--modelo) ---------- */
 function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
-  const [bi,mi]=h.split('--');
-  const b=cat.marcas.find(x=>x.id===bi);
-  if(!b){showBrands();return}
+  const [bi,mi]=decodeURIComponent(location.hash.slice(1)).split('--');
+  const b=cat.marcas.find(x=>x.id===bi);if(!b){showBrands();return}
   const m=mi&&b.modelos.find(x=>x.id===mi);
-  if(m)showTour(b,m);else if(cat.marcas.length&&b)showModels(b);
+  if(m)showTour(b,m);else showModels(b);
 }
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
 addEventListener('hashchange',route);
 
 document.addEventListener('click',e=>{
+  if(moved){e.preventDefault();return}
   const n=e.target.closest('[data-nav]');if(n){go(n.dataset.nav);scrollTo({top:0});return}
   if(e.target.closest('#back')){back();return}
-  const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
-  const view=$('view');
-  if(editing&&e.target.closest('#view')){
-    const r=view.getBoundingClientRect();
-    const x=+((e.clientX-r.left)/r.width*100).toFixed(1),y=+((e.clientY-r.top)/r.height*100).toFixed(1);
-    if(!pick||pick.done){view.querySelectorAll('.mark').forEach(m=>m.remove());pick={x,y};$('coordTxt').textContent='Punto marcado. Ahora tocá dónde va la etiqueta.';$('copyBtn').hidden=true}
-    else{pick.done=true;pick.code=`{ "x": ${pick.x}, "y": ${pick.y}, "lx": ${x}, "ly": ${y}, "va": "", "texto": "" }`;
-      $('coordTxt').innerHTML=`<code>${esc(pick.code)}</code>`;$('copyBtn').hidden=false}
-    view.insertAdjacentHTML('beforeend',`<span class="mark" style="left:${x}%;top:${y}%"></span>`);
-    return;
-  }
+  const st=e.target.closest('[data-step]');if(st){step(+st.dataset.step);return}
+  const g=e.target.closest('[data-go]');if(g){const inR=ring.includes(g.dataset.go);show(g.dataset.go,null,!inR,!inR);if(!inR)$('frame').scrollIntoView({block:'nearest',behavior:'smooth'});return}
   const sp=e.target.closest('[data-to]');if(sp)show(sp.dataset.to,sp.dataset.o);
 });
-$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pick.code);$('copyBtn').textContent='¡Copiado!'}catch(_){$('copyBtn').textContent='Copialo a mano'}setTimeout(()=>$('copyBtn').textContent='Copiar',1500)});
-$('editBtn').addEventListener('click',()=>{editing=!editing;$('editBtn').setAttribute('aria-pressed',editing);$('frame').classList.toggle('editing',editing);pick=null;$('coordTxt').textContent=hint;$('copyBtn').hidden=true;$('view').querySelectorAll('.mark').forEach(m=>m.remove())});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tour&&!$('tour').hidden&&!tour.vistas.includes(cur))back()});
+document.addEventListener('keydown',e=>{
+  if(!tour||$('tour').hidden)return;
+  if(e.key==='Escape'&&!ring.includes(cur))back();
+  if(ring.includes(cur)&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))step(e.key==='ArrowRight'?1:-1);
+});
 
-getJSON('catalogo.json').then(c=>{cat=c;route()}).catch(()=>fail('No pude leer catalogo.json. Si abriste el archivo desde la compu, tiene que verse desde GitHub Pages; si ya está en GitHub, revisá que catalogo.json esté bien escrito.'));
+getJSON('catalogo.json').then(c=>{cat=c;route()}).catch(()=>fail('No pude leer el catálogo. Si abriste el archivo desde la compu, tiene que verse desde la dirección de GitHub Pages.'));
 }
 </script>
 </body>

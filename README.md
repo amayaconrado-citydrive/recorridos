@@ -1,6 +1,6 @@
 # Recorré el auto · CityDrive
 
-Página donde el cliente elige **marca → modelo** y recorre el auto por fotos, tocando puntos (capó, óptica, llantas, puertas, habitáculo, plazas traseras, baúl, etc.).
+Página donde el cliente elige **marca → modelo**, gira el auto 360° en 8 ángulos y recorre cada parte por fotos, tocando puntos (capó, óptica, llantas, puertas, habitáculo, plazas traseras, baúl, etc.).
 
 - Sitio público: `https://TU-USUARIO.github.io/recorridos/`
 - Panel de admin: `https://TU-USUARIO.github.io/recorridos/admin.html`
@@ -33,31 +33,48 @@ Tocás **Guardar y entrar** y listo. Desde ahí, para entrar solo usás tu usuar
 
 1. **+ Nueva marca** (si no existe) → escribís el nombre.
 2. En la marca, **+ Agregar modelo** → nombre y versión.
-3. **Fotos**: 13 casilleros numerados, siempre en el mismo orden. Tocás cada uno y subís la foto.
+3. **Fotos**: 20 casilleros numerados (8 ángulos + 12 detalles), siempre en el mismo orden. Tocás cada uno y subís la foto.
    - Atajo: si sacaste las fotos en el orden de la lista, tocá **Subir varias en orden**, elegí todas, y se acomodan solas (por el nombre de archivo, como salen de la cámara).
    - Las fotos se achican solas antes de subir, no hace falta editarlas.
-4. **Puntos**: en Frente, Atrás y Habitáculo, arrastrá cada punto a su parte y la etiqueta a donde se lea bien.
+4. **Puntos**: en cada ángulo y en "Al volante", arrastrá cada punto a su parte y la etiqueta a donde se lea bien.
 5. **Guardar y publicar**. En 1–2 minutos aparece en el sitio.
 
 Para cambiar algo después: entrás, tocás el modelo, cambiás y volvés a guardar.
 
 ## Orden de las fotos (siempre el mismo)
 
+Todas **verticales** (como salen del iPhone, 3:4). En el iPhone conviene dejar *Ajustes → Cámara → Formatos → Más compatible* para que salgan en JPG.
+
+**Giro 360° — 8 ángulos, dando la vuelta al auto:**
+Misma distancia y misma altura en todas (ideal: 8 marcas en el piso del salón).
+
+| # | Foto | Desde dónde |
+|---|---|---|
+| 1 | Frente | De frente, centrado |
+| 2 | Frente ¾ izquierdo | Esquina delantera izquierda |
+| 3 | Lateral izquierdo | Costado izquierdo, de perfil |
+| 4 | Cola ¾ izquierda | Esquina trasera izquierda |
+| 5 | Cola | De atrás, centrado |
+| 6 | Cola ¾ derecha | Esquina trasera derecha |
+| 7 | Lateral derecho | Costado derecho, de perfil |
+| 8 | Frente ¾ derecho | Esquina delantera derecha |
+
+**Detalles:**
+
 | # | Foto | Cómo sacarla |
 |---|---|---|
-| 1 | Frente | 3/4 de frente, desde la esquina delantera izquierda |
-| 2 | Atrás | 3/4 de atrás, desde la esquina trasera derecha |
-| 3 | Capó | Capó abierto, motor de frente |
-| 4 | Óptica | Faro delantero de cerca |
-| 5 | Llanta | Llanta delantera, de frente |
-| 6 | Puerta | Puerta del conductor abierta |
-| 7 | Puerta trasera | Puerta trasera abierta |
-| 8 | Habitáculo delantero | Tablero desde el asiento de atrás, por el medio |
-| 9 | Plazas traseras | Asientos traseros desde la puerta |
-| 10 | Baúl | Baúl abierto |
-| 11 | Cola | Ópticas traseras de cerca |
-| 12 | Volante | Volante de frente |
-| 13 | Pantalla | Pantalla multimedia encendida |
+| 9 | Frente de cerca | Parrilla y logo |
+| 10 | Capó | Capó abierto, motor de frente |
+| 11 | Óptica delantera | Faro delantero de cerca |
+| 12 | Llanta | Llanta delantera, de frente |
+| 13 | Puerta | Puerta del conductor abierta |
+| 14 | Puerta trasera | Puerta trasera abierta (si tiene) |
+| 15 | Al volante | Tablero desde el asiento de atrás, por el medio |
+| 16 | Plazas traseras | Asientos traseros desde la puerta |
+| 17 | Volante | Volante de frente |
+| 18 | Pantalla | Pantalla multimedia encendida |
+| 19 | Baúl | Baúl abierto |
+| 20 | Óptica trasera | Faro trasero de cerca |
 
-**Todas en horizontal**, en el mismo lugar del salón y a la misma distancia: así los puntos quedan casi iguales en todos los autos y casi no hay que moverlos.
-Si falta una foto, ese punto no aparece en el recorrido.
+Si falta una foto (por ejemplo, un coupé sin puerta trasera), dejá el casillero vacío: los puntos que llevaban ahí no aparecen.
+Ojo con **Subir varias en orden**: reparte las fotos 1, 2, 3… en orden. Si te salteaste una, revisá y corregí el casillero a mano.
