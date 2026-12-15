@@ -12,6 +12,11 @@
           "portada": "frente.svg"
         }
       ]
+    },
+    {
+      "id": "mg",
+      "nombre": "MG",
+      "modelos": []
     }
   ]
 }
