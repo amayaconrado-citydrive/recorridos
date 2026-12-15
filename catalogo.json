@@ -1,11 +1,6 @@
 {
   "marcas": [
     {
-      "id": "ejemplo",
-      "nombre": "Marca de ejemplo",
-      "modelos": []
-    },
-    {
       "id": "mg",
       "nombre": "MG",
       "modelos": []
