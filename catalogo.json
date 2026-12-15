@@ -3,7 +3,14 @@
     {
       "id": "mg",
       "nombre": "MG",
-      "modelos": []
+      "modelos": [
+        {
+          "id": "zs-ice-comfort-1-5",
+          "nombre": "ZS ICE COMFORT 1.5",
+          "carpeta": "autos/mg/zs-ice-comfort-1-5",
+          "portada": "frente-34-izq.jpg"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,429 @@
+{
+  "giro": [
+    "frente",
+    "frente-34-izq",
+    "lateral-izq",
+    "cola-34-izq",
+    "cola",
+    "cola-34-der",
+    "lateral-der",
+    "frente-34-der"
+  ],
+  "escenas": {
+    "frente": {
+      "titulo": "Frente",
+      "foto": "frente.jpg",
+      "texto": "El auto de frente. Girá para verlo de todos los lados.",
+      "puntos": [
+        {
+          "id": "volante",
+          "x": 50,
+          "y": 40,
+          "lx": 55,
+          "ly": 26,
+          "va": "habitaculo",
+          "texto": "Al volante"
+        },
+        {
+          "id": "opt-i",
+          "x": 25,
+          "y": 56,
+          "lx": 20,
+          "ly": 70,
+          "va": "optica",
+          "texto": "Ver la óptica"
+        },
+        {
+          "id": "opt-d",
+          "x": 75,
+          "y": 56,
+          "lx": 82,
+          "ly": 70,
+          "va": "optica",
+          "texto": "Ver la óptica"
+        },
+        {
+          "id": "parrilla",
+          "x": 50,
+          "y": 60,
+          "lx": 55,
+          "ly": 78,
+          "va": "parrilla",
+          "texto": "Ver el frente"
+        }
+      ]
+    },
+    "frente-34-izq": {
+      "titulo": "Frente ¾ izquierdo",
+      "foto": "frente-34-izq.jpg",
+      "texto": "Frente ¾ izquierdo.",
+      "puntos": [
+        {
+          "id": "optica",
+          "x": 37,
+          "y": 59,
+          "lx": 31,
+          "ly": 70,
+          "va": "optica",
+          "texto": "Ver la óptica"
+        },
+        {
+          "id": "llanta",
+          "x": 48,
+          "y": 66,
+          "lx": 42,
+          "ly": 78,
+          "va": "llanta",
+          "texto": "Ver la llanta"
+        },
+        {
+          "id": "puerta",
+          "x": 68,
+          "y": 55,
+          "lx": 73,
+          "ly": 66,
+          "va": "puerta",
+          "texto": "Abrir puerta"
+        },
+        {
+          "id": "volante",
+          "x": 58,
+          "y": 47,
+          "lx": 52,
+          "ly": 36,
+          "va": "habitaculo",
+          "texto": "Al volante"
+        }
+      ]
+    },
+    "lateral-izq": {
+      "titulo": "Lateral izquierdo",
+      "foto": "lateral-izq.jpg",
+      "texto": "Lateral izquierdo.",
+      "puntos": [
+        {
+          "id": "llanta",
+          "x": 25,
+          "y": 66,
+          "lx": 22,
+          "ly": 79,
+          "va": "llanta",
+          "texto": "Ver la llanta"
+        },
+        {
+          "id": "puerta",
+          "x": 45,
+          "y": 56,
+          "lx": 40,
+          "ly": 42,
+          "va": "puerta",
+          "texto": "Abrir puerta"
+        },
+        {
+          "id": "trasera",
+          "x": 62,
+          "y": 56,
+          "lx": 68,
+          "ly": 70,
+          "va": "puerta-trasera",
+          "texto": "Abrir puerta trasera"
+        },
+        {
+          "id": "plazas",
+          "x": 62,
+          "y": 48,
+          "lx": 68,
+          "ly": 36,
+          "va": "plazas-traseras",
+          "texto": "Ver plazas traseras"
+        }
+      ]
+    },
+    "cola-34-izq": {
+      "titulo": "Cola ¾ izquierda",
+      "foto": "cola-34-izq.jpg",
+      "texto": "Cola ¾ izquierda.",
+      "puntos": [
+        {
+          "id": "puerta",
+          "x": 27,
+          "y": 56,
+          "lx": 21,
+          "ly": 67,
+          "va": "puerta",
+          "texto": "Abrir puerta"
+        },
+        {
+          "id": "optica",
+          "x": 60,
+          "y": 57,
+          "lx": 65,
+          "ly": 68,
+          "va": "optica-trasera",
+          "texto": "Ver la óptica"
+        },
+        {
+          "id": "baul",
+          "x": 74,
+          "y": 51,
+          "lx": 79,
+          "ly": 40,
+          "va": "baul",
+          "texto": "Abrir el baúl"
+        }
+      ]
+    },
+    "cola": {
+      "titulo": "Cola",
+      "foto": "cola.jpg",
+      "texto": "El auto de atrás.",
+      "puntos": [
+        {
+          "id": "opt-i",
+          "x": 22,
+          "y": 57,
+          "lx": 16,
+          "ly": 68,
+          "va": "optica-trasera",
+          "texto": "Ver la óptica"
+        },
+        {
+          "id": "opt-d",
+          "x": 78,
+          "y": 57,
+          "lx": 84,
+          "ly": 68,
+          "va": "optica-trasera",
+          "texto": "Ver la óptica"
+        },
+        {
+          "id": "baul",
+          "x": 51,
+          "y": 62,
+          "lx": 56,
+          "ly": 74,
+          "va": "baul",
+          "texto": "Abrir el baúl"
+        },
+        {
+          "id": "plazas",
+          "x": 50,
+          "y": 47,
+          "lx": 55,
+          "ly": 36,
+          "va": "plazas-traseras",
+          "texto": "Ver plazas traseras"
+        }
+      ]
+    },
+    "cola-34-der": {
+      "titulo": "Cola ¾ derecha",
+      "foto": "cola-34-der.jpg",
+      "texto": "Cola ¾ derecha.",
+      "puntos": [
+        {
+          "id": "baul",
+          "x": 19,
+          "y": 52,
+          "lx": 13,
+          "ly": 40,
+          "va": "baul",
+          "texto": "Abrir el baúl"
+        },
+        {
+          "id": "optica",
+          "x": 35,
+          "y": 56,
+          "lx": 30,
+          "ly": 67,
+          "va": "optica-trasera",
+          "texto": "Ver la óptica"
+        },
+        {
+          "id": "puerta",
+          "x": 63,
+          "y": 56,
+          "lx": 68,
+          "ly": 67,
+          "va": "puerta",
+          "texto": "Abrir puerta"
+        },
+        {
+          "id": "llanta",
+          "x": 51,
+          "y": 67,
+          "lx": 56,
+          "ly": 79,
+          "va": "llanta",
+          "texto": "Ver la llanta"
+        }
+      ]
+    },
+    "lateral-der": {
+      "titulo": "Lateral derecho",
+      "foto": "lateral-der.jpg",
+      "texto": "Lateral derecho.",
+      "puntos": [
+        {
+          "id": "llanta",
+          "x": 75,
+          "y": 66,
+          "lx": 78,
+          "ly": 79,
+          "va": "llanta",
+          "texto": "Ver la llanta"
+        },
+        {
+          "id": "puerta",
+          "x": 55,
+          "y": 56,
+          "lx": 60,
+          "ly": 42,
+          "va": "puerta",
+          "texto": "Abrir puerta"
+        },
+        {
+          "id": "trasera",
+          "x": 38,
+          "y": 56,
+          "lx": 32,
+          "ly": 70,
+          "va": "puerta-trasera",
+          "texto": "Abrir puerta trasera"
+        },
+        {
+          "id": "plazas",
+          "x": 38,
+          "y": 48,
+          "lx": 32,
+          "ly": 36,
+          "va": "plazas-traseras",
+          "texto": "Ver plazas traseras"
+        }
+      ]
+    },
+    "frente-34-der": {
+      "titulo": "Frente ¾ derecho",
+      "foto": "frente-34-der.jpg",
+      "texto": "Frente ¾ derecho.",
+      "puntos": [
+        {
+          "id": "puerta",
+          "x": 34,
+          "y": 58,
+          "lx": 27,
+          "ly": 69,
+          "va": "puerta",
+          "texto": "Abrir puerta"
+        },
+        {
+          "id": "llanta",
+          "x": 48,
+          "y": 71,
+          "lx": 41,
+          "ly": 60,
+          "va": "llanta",
+          "texto": "Ver la llanta"
+        },
+        {
+          "id": "optica",
+          "x": 58,
+          "y": 64,
+          "lx": 65,
+          "ly": 75,
+          "va": "optica",
+          "texto": "Ver la óptica"
+        },
+        {
+          "id": "parrilla",
+          "x": 76,
+          "y": 68,
+          "lx": 81,
+          "ly": 79,
+          "va": "parrilla",
+          "texto": "Ver el frente"
+        }
+      ]
+    },
+    "parrilla": {
+      "titulo": "Frente de cerca",
+      "foto": "parrilla.jpg",
+      "texto": "Parrilla, logo y paragolpes."
+    },
+    "capo": {
+      "titulo": "Capó",
+      "foto": "capo.jpg",
+      "texto": "Motor con el capó abierto."
+    },
+    "optica": {
+      "titulo": "Óptica delantera",
+      "foto": "optica.jpg",
+      "texto": "Faro delantero."
+    },
+    "llanta": {
+      "titulo": "Llanta",
+      "foto": "llanta.jpg",
+      "texto": "Llanta y medida del neumático."
+    },
+    "puerta": {
+      "titulo": "Puerta",
+      "foto": "puerta.jpg",
+      "texto": "Puerta del conductor abierta."
+    },
+    "puerta-trasera": {
+      "titulo": "Puerta trasera",
+      "foto": "puerta-trasera.jpg",
+      "texto": "Puerta trasera abierta."
+    },
+    "habitaculo": {
+      "titulo": "Al volante",
+      "foto": "habitaculo.jpg",
+      "texto": "Plazas delanteras y tablero. Tocá el volante o la pantalla.",
+      "puntos": [
+        {
+          "id": "volante",
+          "x": 34,
+          "y": 62,
+          "lx": 22,
+          "ly": 44,
+          "va": "volante",
+          "texto": "Ver el volante"
+        },
+        {
+          "id": "pantalla",
+          "x": 62,
+          "y": 48,
+          "lx": 74,
+          "ly": 32,
+          "va": "pantalla",
+          "texto": "Ver la pantalla"
+        }
+      ]
+    },
+    "plazas-traseras": {
+      "titulo": "Plazas traseras",
+      "foto": "plazas-traseras.jpg",
+      "texto": "Asientos traseros y espacio para las piernas."
+    },
+    "volante": {
+      "titulo": "Volante",
+      "foto": "volante.jpg",
+      "texto": "Volante con comandos."
+    },
+    "pantalla": {
+      "titulo": "Pantalla",
+      "foto": "pantalla.jpg",
+      "texto": "Pantalla multimedia."
+    },
+    "baul": {
+      "titulo": "Baúl",
+      "foto": "baul.jpg",
+      "texto": "Espacio de carga con el baúl abierto."
+    },
+    "optica-trasera": {
+      "titulo": "Óptica trasera",
+      "foto": "optica-trasera.jpg",
+      "texto": "Óptica trasera."
+    }
+  }
+}
